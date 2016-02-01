@@ -215,9 +215,9 @@ Setting | Meaning |
 # Roadmap
 - More flexible quantizer implementation in 4x mode
  - ~~SCALA-style scale definitions~~ => using Braids' quantizer
- - Check hysteresis/ADC jitter since I've been able to find settings where it's "stuck" between two steps in cont mode
+ - ~~Check hysteresis/ADC jitter since I've been able to find settings where it's "stuck" between two steps in cont mode~~ => internally ADC sampling/smoothing improved, seems good enough
  - bit-mask or other way to choose which notes in scale are active
- - (meaningful) linking of channels and/or offsets?
+ - ~~(meaningful) linking of channels and/or offsets?~~ => Source CV is selectable, original source is used as transpose
 - Extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
 - CV control of dx/dy and other parameters
 - Note grid sequencer (TBD)
