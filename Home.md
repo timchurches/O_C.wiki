@@ -5,8 +5,10 @@ Extends the O&C firmware with some alternate modes:
 - [ASR](#ASR) is the original firmware
 - [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
 - [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
-- [VierfStSpQuaMo](#VierfStSpQuaMo) Quad quantizer
-- [frames::poly_lfo] (#PolyLfo) Wavetable quadrature LFO
+- [Quantermain](#VierfStSpQuaMo) Quad quantizer
+- [Quadraturia](#PolyLfo) Wavetable quadrature LFO
+- [Low-rents](#low-rents) Dual Lorenz and Rössler generators (strange attractors)
+- [Piqued](#piqued) Quad voltage-controlled envelope generators
 
 For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
 
@@ -144,7 +146,7 @@ A | Depending on mode: quantized root, arppegio, trigger out
 B, C, D | Triad after transformation
 
 
-## VierfStSpQuaMo
+## Quantermain
 
 Initially, this was more of a test of the app "framework" using the same quantization as the original ASR firmware, but on four channels. It has now been extended to integrate the quantizer from Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) which allows for more flexible scales (48 are included).
 
@@ -180,9 +182,9 @@ The output accuracy should be excellent, however some more work may be necessary
 |`source`|Select CV input used; if not current channel, CV is added to transpose|
 |`fine`|Fine tune the DAC output value|
 
-## PolyLfo
+## Quadraturia
 
-Quick port of Mutable Instruments [Frames' LFO mode](https://github.com/pichenettes/eurorack/tree/master/frames). Since the background ISR runs at 10KHz instead of 32KHz (128/4) on Frames, the behaviour may not be quite as expected, it was more of a proof-of-concept than a useful feature. For a description of what it might approximately do (assuming I didn't bungle it too much), see the [Frames Manual](http://mutable-instruments.net/modules/frames/manual)...
+A quick port of Mutable Instruments [Frames' Easter egg LFO mode](https://github.com/pichenettes/eurorack/tree/master/frames), but adding voltage control over three of the four parameters (as well as frequency/rate) of the LFO). Since the background ISR runs at 16.6KHz instead of 32KHz (128/4) on Frames, the behaviour may not be identical, but it is nonetheless a very useful modulator. For a description of what it might approximately do (assuming I didn't bungle it too much), see the [Frames Manual](http://mutable-instruments.net/modules/frames/manual)...
 
 - Outputs are just raw uint16_t values, these should probably be scaled
 - No input CVs or triggers used
@@ -199,6 +201,14 @@ Setting | Meaning |
 |`SHAPE SPREAD`|difference in wavetable position between each channel|
 |`SPREAD`|phase or frequency offset between each channel|
 |`COUPLING`|phase-modulation “bleed” between each channel|
+
+## Low-rents
+
+A quick port of the Lorenz generator from the Mutable Instruments Stream Easter egg, plus Rössler generators as well.
+
+## Piqued
+
+A port of the envelop generator functions from Mutable Instruments Peaks.
 
 # Thanks...
 - mxmxmx for creating the module :)
