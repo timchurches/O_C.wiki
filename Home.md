@@ -1,4 +1,4 @@
-# Ornament & Crime: Extended Firmware
+# Ornaments & Crimes: Extended Firmware for the Ornament and Crime DIY eurorack module
 *preliminary infos for [WIP_gfxisr](https://github.com/patrickdowling/O_C/tree/WIP_gfxisr)*
 
 Extends the O&C firmware with some alternate modes (apps):
