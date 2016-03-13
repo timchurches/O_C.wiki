@@ -1,11 +1,11 @@
 # Ornament & Crime: Extended Firmware
 *preliminary infos for [WIP_gfxisr](https://github.com/patrickdowling/O_C/tree/WIP_gfxisr)*
 
-Extends the O&C firmware with some alternate modes:
-- [ASR](#ASR) is the original firmware
+Extends the O&C firmware with some alternate modes (apps):
+- [CopierMaschine](#ASR) is the original digital emulation of a four stage analogue shift register (ASR).
 - [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
 - [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
-- [Quantermain](#VierfStSpQuaMo) Quad quantizer
+- [Quantermain](#VierfStSpQuaMo) Quad quantiser with built-in Turing Machines
 - [Quadraturia](#PolyLfo) Wavetable quadrature LFO
 - [Low-rents](#low-rents) Dual Lorenz and Rössler generators (strange attractors)
 - [Piqued](#piqued) Quad voltage-controlled envelope generators
@@ -15,22 +15,22 @@ For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/har
 For some implementation notes, see [here](Implementation-Notes).
 
 ### Startup
-At startup, the module boots into the last saved mode, unless one of the encoders is held down:
-- Left encoder: Boot into calibration (unchanged from original)
+The start-up phase is indicated by a line at the bottom of the display which progressively shrinks right-to-left. By default, following start-up phase, the module boots into the last saved app, unless one of the encoders is held down:
+- Left encoder: Boot into calibration mode (unchanged from original)
 - Right encoder: Enter the app selection menu
 
 ### App Selection
-The app selection menu can be reached either when the module is powered, or by holding the right encoder for >2s during normal use.
+The app selection menu can be reached either when the module is powered, or by depressing the right encoder for two seconds or longer (a long press) during normal use.
 
-- Right encoder selects an app
-- Press right encoder to switch
-- Long press right encoder (>2s) to save module state and make the selected app the default at next boot. This saves the settings of all apps.
+- Turn the right encoder to select an app
+- Press the right encoder to switch to the selected app
+- Long press the right encoder (>2s) to save the module state and make the selected app the default at the next boot. This also saves the current settings of all apps.
 
-The settings are saved in the Teensy EEPROM storage and uses a basic form of wear-levelling.
+The settings are saved in (written to) the Teensy EEPROM storage and uses a basic form of wear-levelling. EEPROM memory can only be written to a certain number of times before it becomes unreliable. The EEPROM storage on the Teensy 3.x used in O+C is good for at least 100,000 write cycles, and probably a lot more. The wear levelling ensures that each memory location in the EEPROM is only re-written every third time settings are saved. Therefore, you are very unlikely to wear out the EEPROM memory in the Teensy processor in your O+C module with normal use. If you do, then just buy a new Teensy processor (at a cost of about US$20).
 
 
-## ASR
-Should work the same as the original firmware.
+## CopierMaschine
+Should work the same as the original ASR firmware.
 Some code was moved around and/or bludgeoned to work with the app switching.
 
 ## Harrington 1200
@@ -41,7 +41,7 @@ The mode of the root chord is set in the menu (`mode`) to either major or minor,
 
 If multiple triggers are received, the reset always has priority, then all triggered transforms are applied. The order in which they are applied can be set in the menu.
 
-The transformations themselves are quite simple, and "reversable" i.e. applying them twice returns the original triad. The following basic tranformations are used here:
+The transformations themselves are quite simple, and "reversible" i.e. applying them twice returns the original triad. The following basic tranformations are used here:
 
 - P (Parallel): Moves the third up or down a semitone, so P(Cmaj) = Cmin, P(Cmin) = Cmaj.
 - L (Leittonwechsel): Converts a major triad to a minor by shifting the root down a semitone and making the third the root, or from minor to major by moving the fifth up a semitone to become the root.
@@ -92,10 +92,10 @@ This mode uses the transformations implemented in Harrington 1200, with the sequ
 Each cell can contain a transformation (or reset) as well as other parameters. In this mode, there are three additional transforms available, which can be represented as a combination of the basic three transforms:
 
 - S (Slide): *LPR*, example S(Cmaj) = C#min
-- H (hexatonic): *LPL*, example H(Cmaj) = A-min
+- H (Hexatonic): *LPL*, example H(Cmaj) = A-min
 - N (Nebenverwandt): *RLP*, example N(CMaj) = Fmin
 
-The implementation computes these in a single transform step however, not iteratively.
+The implementation computes these in a single transform step however, not sequentially.
 
 
 ### Controls
