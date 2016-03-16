@@ -14,6 +14,8 @@ For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/har
 
 For some implementation notes, see [here](Implementation-Notes).
 
+For the poem-mascot for this module, see [here](pity-this-busy-monster,-manunkind).
+
 ### Startup
 The start-up phase is indicated by a line at the bottom of the display which progressively shrinks right-to-left. By default, following start-up phase, the module boots into the last saved app, unless one of the encoders is held down:
 - Left encoder: Boot into calibration mode (unchanged from original)
