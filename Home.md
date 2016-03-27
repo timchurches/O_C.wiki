@@ -1,14 +1,17 @@
-# Ornaments & Crimes: Extended Firmware for the Ornament and Crime DIY eurorack module
-*preliminary infos for [WIP_gfxisr](https://github.com/patrickdowling/O_C/tree/WIP_gfxisr)*
+# Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Extends the O&C firmware with some alternate modes (apps):
-- [CopierMaschine](#ASR) is the original digital emulation of a four stage analogue shift register (ASR).
+Ornaments & Crimes extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by Max Stadler. O+C was originally designed as a digital ASR (analogue shift register) module, and the original firmware only performed that function. There is still an ASR function, named CopierMaschine, in Ornaments & Crimes, but several other "apps" have been added. An "app" is s function which the module can perform, analogous to "apps" on a smartphone. However, O+C can only run one app at a time, although other apps can be selected in just a few seconds on-the-fly without having to reboot the module or toggle the power. 
+
+The apps currently available in Ornaments & Crimes are:
+- [CopierMaschine](#ASR) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
 - [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
 - [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
-- [Quantermain](#VierfStSpQuaMo) Quad quantiser with built-in Turing Machines
+- [Quantermain](#VierfStSpQuaMo) Quad quantiser for external voltages, or for quad built-in Turing Machines and May-Verhulst logistic map semi-random sources.
 - [Quadraturia](#PolyLfo) Wavetable quadrature LFO
 - [Low-rents](#low-rents) Dual Lorenz and Rössler generators (strange attractors)
-- [Piqued](#piqued) Quad voltage-controlled envelope generators
+- [Piqued](#piqued) Quad voltage-controlled envelope generator
+- [Dialectic Ping Pong](#bouncing-balls) Quad bouncing ball envelope generators
+- [Viznutcracker sweet](#bytebeats) Quad byte beat equation generators
 
 For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
 
