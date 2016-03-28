@@ -181,12 +181,11 @@ B, C, D | Triad after transformation
 
 ## Quantermain
 
-Initially, this was more of a test of the app "framework" using the same quantization as the original ASR firmware, but on four channels. It has now been extended to integrate the quantizer from Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) which allows for more flexible scales (48 are included).
+Initially, this was more of a test of the app "framework" using the same quantisation as the original O+C ASR firmware, but on four independent channels. It has now been extended to integrate the quantiser from the Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) module, which allows for more flexible scales (48 are included).
 
 The output accuracy should be excellent, however some more work may be necessary to calibrate the input side to get better accuracy. The input side uses the Teensy internal ADCs.
 
-
-|Channel|IO
+|Channel|I/O
 |---|---|
 |1| TR1 + CV1 -> A
 |2| TR2 + CV2 -> B
@@ -207,13 +206,29 @@ The output accuracy should be excellent, however some more work may be necessary
 ### Available settings (per-channel)
 |Setting | Meaning |
 |---|---|
-|`scale`|Current scale|
-|`root`|Root note for scale|
+|(scale)|Current scale|
+|`Root`|Root note for scale|
+|`Active notes` | Active notes in the selected scale
 |`update`|`cont` samples and quantizes the input CV continuously, `trig` only when a trigger is received|
 |`transpose`|Offset output note in scale (after quantization)|
 |`octave`|Shift output|
 |`source`|Select CV input used; if not current channel, CV is added to transpose|
 |`fine`|Fine tune the DAC output value|
+
+To invoke turn R encoder when the “active notes” option is selected.
+- L moves cursor, press to toggle on/off
+- up/down button inverts current mask
+- turning R encoder bit-shifts the pattern
+- press R to exit
+
+Entering the note editor:
+- press L to enter scale selection
+- Scroll to USER1-USER4, long press L
+- L moves cursors, press on last note to shorten scale, press on empty box to add note at end
+- Turning R adjusts note value
+- up/down don’t do anything, but probably add/substract 128 (i.e. semitone)
+- Press R to exit
+
 
 ## Quadraturia
 
