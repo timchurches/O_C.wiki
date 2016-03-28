@@ -52,45 +52,58 @@ Some code was moved around and/or bludgeoned to work with the app switching.
 
 This is a relatively straight-forward implementation of neo-Riemannian transformations for generating triad (three note chord) progressions (see the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section below for more details on neo-Riemannian music theory).
 
-The top line of the display 
-The mode of the root chord is set in the menu (`mode`) to either major or minor, and the trigger inputs are used to apply the P, L or R transformations. TR1 resets back to the root.
+In settings mode, the top line of the display shows, from left to right:
+ - the current root note for the root (initial) chord
+ - the mode (major or minor) for the root chord 
+ - the three notes comprising the current triad being output. Clicking on the left encoder toggles between note display and semitone offset from the root note.
 
-If multiple triggers are received, the reset always has priority, then all triggered transforms are applied. The order in which they are applied can be set in the menu.
+The root note can be changed using the _Transpose_ setting in the menu. The left encoder can also be used to change this setting at any time. The voltage input on CV1 also changes the root note (i.e. the transposition).
 
-The transformations themselves are quite simple, and "reversible" i.e. applying them twice returns the original triad. The following basic tranformations are used here:
+The mode of the root chord is set by _Root mode_ in the menu to either major or minor. Chord inversion is similarly set using the _Inversion_ menu item. The voltage input on CV4 also changes the inversion.
 
-- P (Parallel): Moves the third up or down a semitone, so P(Cmaj) = Cmin, P(Cmin) = Cmaj.
+The pitch voltage for the root note appears on output A. The pitch voltages for the three notes of the current triad appear on outputs B, C and D. Thus, to play chords, you should feed the B, C and D outputs into the 1V/octave pitch inputs of three VCOs. 
+
+Trigger inputs TR2, TR3 and TR4 are used to apply the P, L or R transformations (see below). Trigger input TR1 resets the triad back to the root chord.
+
+If multiple triggers are received, the reset input (TR1) always has priority, then all triggered transforms are applied. The order in which they are applied can be set in the menu by the _Priority_ setting.
+
+The neo-Riemannian transformations themselves are quite simple, and "reversible" i.e. applying them twice returns the original triad. The following basic tranformations are used:
+
+- P (Parallel): Moves the third up or down a semitone, thus P(Cmaj) = Cmin, P(Cmin) = Cmaj.
 - L (Leittonwechsel): Converts a major triad to a minor by shifting the root down a semitone and making the third the root, or from minor to major by moving the fifth up a semitone to become the root.
-- R (Relativ): Converts a major triad to it's relative minor, or a minor triad to it's relative major.
+- R (Relativ): Converts a major triad to its relative minor, or a minor triad to its relative major.
 
-Internally, the triad is stored in a neutral form (basically just offsets) so the chord voicing is preserved and it can be shifted easily to the quantized root note, and inversions created on-the-fly. For an alternate implementation, see the documentation of the [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/).
+Internally, the triad is stored in a neutral form (basically just offsets), thus the chord voicing is preserved and can be shifted easily to the quantised root note, and inversions created on-the-fly. For an alternate way of implementing these transformations, see the documentation of the [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/).
 
-Thanks to Tim Churches (aka bennelong.bicyclist) for the screensaver visualisation! Much better than my columns of numbers ;)
+### Screensaver display
 
+The current triad (output as pitch CVs on the B, C and D sockets) is shown graphically on the left. The circumference of the circle has 12 points on it, one point for each semitone in an octave, with C at the 12 o'clock position. The current triad is indicated by the three dots, joined to form a triangle. The middle section of the screensaver display shows the last four transformations applied, with the most recent one at the top. The rightmost section indicated the current triad being output, with numbers showing the octave for each note.
+
+Tip: for a pretty display, patch the output of an LFO into CV1 in order to rotate the root note up and down.
+ 
 ### Settings
 |Setting|Meaning|
 |---|---|
-|`transpose`|Shift root/triad in semitones|
-|`mode`|Mode of root triad, either `maj` or `min`|
-|`inversion`|Chord inversion (can be offset by CV)|
-|`trigger prio`|Order in which transforms are applied if multiple triggers clocked simultaneously (not all combos currently implemented)|
-|`output`|Output mode, with the default being `chord`, or use `tune` to output the quantized root on all four DAC channels|
-
+|`Transpose`|Shift root/triad in semitones (can be offset by CV1)|
+|`Root mode`|Mode of root triad, either `maj` or `min`|
+|`Inversion`|Chord inversion (can be offset by CV4)|
+|`Priority`|Order in which transforms are applied if multiple triggers clocked simultaneously|
+|`Output mode`|Output mode, with the default being `chord`, or use `tune` to output the quantised root on all four output channels|
 
 ### Controls
 |Control|Function|
 |---|---|
-|Left encoder (turn)| Select parameter |
-|Left encoder (press)| Toggle display of note # or names (note: the names are simplest possible mapping, so no enharmonic substitutions)|
+|Left encoder (turn)| Root note transpose up or down|
+|Left encoder (press)| Toggle display of note number or names (note: the names are simplest possible mapping, so no enharmonic substitutions)|
 |Left encoder (long)|Reset to defaults|
-|Right encoder (turn)| Change parameter value|
-|Right encoder (press)| Select next parameter|
-|Up|Chord inversion +1|
-|Down|Chord inversion -1|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Up button|Chord inversion +1|
+|Down button|Chord inversion -1|
 
 
-### IO
-|IO|Function|
+### Inputs and outputs
+|I/O|Function|
 |---|---|
 |TR1|Reset to root triad|
 |TR2|P transform|
@@ -98,7 +111,7 @@ Thanks to Tim Churches (aka bennelong.bicyclist) for the screensaver visualisati
 |TR4|R transform|
 |CV1|Root note|
 |CV4|Chord inversion|
-|A | Quantized root|
+|A | Quantised root|
 |B, C, D| Transformed & inverted triad|
 
 ## Automatonnetz
