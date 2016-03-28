@@ -44,9 +44,13 @@ In multi-channel apps, the left encoder selects the setting for which of the fou
 
 The two buttons tot he right of the display either transpose notes up or down an octave, or increases or decreases frequency or speed in steps of 32 (with a few exceptions for some apps). 
 
+***
+
 ## CopierMaschine
 Should work the same as the original ASR firmware.
 Some code was moved around and/or bludgeoned to work with the app switching.
+
+***
 
 ## Harrington 1200
 
@@ -114,11 +118,13 @@ Tip: for a pretty display, patch the output of an LFO into CV1 in order to rotat
 |A | Quantised root|
 |B, C, D| Transformed & inverted triad|
 
+***
+
 ## Automatonnetz
 
-This mode uses the transformations implemented in Harrington 1200, with the sequence of transformations  determined not through triggers, but by navigating a 5x5 grid of cells. On each clock  input the `dx` and `dy` (hence "vector" sequencer) values are added to the current position to determine the next cell. The position simply wraps around when an edge is hit, so "backwards" motion is also possible. The position and movement can also be fractional, allowing for clock divisions and all kinds of patterns.
+This app uses the neo-Riemannian transformations implemented in the Harrington 1200 app (see above), with the sequence of transformations determined not through triggers, but by navigating a 5x5 grid of cells. On each clock input the `dx` (delta x) and `dy` (delta y) - hence "vector" sequencer - values are added to the current position on the grid to determine the next cell. The position simply wraps around when an edge is hit, so "backwards" motion is also possible. The position and movement can also be fractional, allowing for clock divisions and all kinds of patterns.
 
-Each cell can contain a transformation (or reset) as well as other parameters. In this mode, there are three additional transforms available, which can be represented as a combination of the basic three transforms:
+Each cell of the grid can contain a neo-Riemannian transformation, or a reset, as well as other parameters. In this app, there are three additional transforms available, which can be represented as a combination of the basic three neo-Riemannian transforms:
 
 - S (Slide): *LPR*, example S(Cmaj) = C#min
 - H (Hexatonic): *LPL*, example H(Cmaj) = A-min
@@ -126,54 +132,52 @@ Each cell can contain a transformation (or reset) as well as other parameters. I
 
 The implementation computes these in a single transform step however, not sequentially.
 
-
 ### Controls
 |Control|Function|
 |---|---|
 |Left encoder (turn)| Select cell|
-|Left encoder (press)| Toggle between editing grid or cell settings|
-|Left encoder (long)|Clear/reset grid (depends on `clr` setting)|
-|Right encoder (turn)| Change parameter value|
-|Right encoder (press)| Select next parameter|
-|Up|Reset grid|
-|Down|Clock grid|
-
+|Left encoder (press)| Toggle between editing overall grid setting or current cell settings|
+|Left encoder (long)| Clear/reset grid (depends on `Clr` setting)|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Up|Reset to grid origin (top left-hand corner of grid)|
+|Down|Increment grid by one clock step|
 
 ### Grid settings
 Setting | Meaning |
 | --- | --- |
-`dx` | Amount of movement along x-axis (horizontal) per clock |
-`dy` | Amount of movement along y-axis (vertical) per clock |
-`mode` | Mode of root triad, either `maj` or `min` |
-`octave` | Move outputs up/down in octave steps
-`outA` | Switch output mode of channel A: `root` outputs root note, `trig` outputs a trigger when the triad is transformed, `arp` arpeggiates the triad, `strm` arpeggiates once when the triad is transformed
-`clr` | Sets how the grid is cleared on long-press of left encoder. `zero` clears the grid, `rT` fills with random transforms, `rTev` sets each cell's event to `randT`
-
+`dx` | Amount of movement along x-axis (horizontal) per clock input|
+`dy` | Amount of movement along y-axis (vertical) per clock input|
+`Mode` | Mode of root triad, either `maj` or `min` |
+`Oct` | Move outputs up/down in octave steps
+`OutA` | Switch output mode of channel A: `root` outputs root note, `trig` outputs a trigger when the triad is transformed, `arp` arpeggiates the triad, `strm` (strum) arpeggiates the triad once only as soon as the triad transformation has taken place (tip: very useful with the Mutable Instruments Elements or Rings modules, or Braids in "PLUK" mode)
+`Clr` | Sets how the grid is cleared on a long-press of the left encoder. `zero` clears the grid, `rT` fills with random transforms, `rTev` sets each cell's event to `randT`
 
 ### Per-cell settings
 
 |Setting | Meaning |
 |---|---|
-| `tra` | Determines the transform that is applied when this cell is active; special values are `@` (reset) and `*` (no transform)|
-| `off` | Offset in semitones applied while this cell is active |
-| `inv` | Inversion of the transformed triad |
-| `evt` | Event that is applied when the cell is left (i.e. on the next clock after the cell's transform is applied). Valid values are `none` (nothing happens) and `rndT` (transform is set to a random value) |
+| `Trfm` | Determines the transform that is applied when this cell is active; special values are `@` (reset) and `*` (no transform)|
+| `Offs` | Offset in semitones applied while this cell is active |
+| `Inv` | Inversion of the transformed triad |
+| `Muta` | Mutation event that is applied when the cell is left (i.e. on the next clock after the cell's transform is applied). Valid values are `none` (nothing happens) and `rT` (transform is set to a random value) FIXME: um, what do the other mutations do?|
 
-### Jack assignment
+### Input/output assignment
 
-IO|Function|
+I/O|Function|
 --- | --- |
 TR1 | Clock
-TR2 | Arpeggio clock (if mode is `arp` or `strm`)
+TR2 | Arpeggiator clock (if mode is `arp` or `strm`)
 TR3 | 
-TR4 | If high, inhibits arpeggio clock
-CV1 | quantized as root note of triad (before transform)
+TR4 | If high, inhibits arpeggiator clock
+CV1 | Quantised to root note of triad (before transform)
 CV2 |
 CV3 | 
 CV4 | Modulate triad inversion
-A | Depending on mode: quantized root, arppegio, trigger out
+A | Depending on mode: quantiaed root, arppegio/strum, trigger out
 B, C, D | Triad after transformation
 
+***
 
 ## Quantermain
 
