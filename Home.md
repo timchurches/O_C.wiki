@@ -195,11 +195,10 @@ The output accuracy should be excellent, however some more work may be necessary
 ### Controls
 |Control|Function|
 |---|---|
-|Left encoder (turn)| Select channel, or scale in edit mode|
-|Left encoder (press)| Toggle between channel select and scale edit|
-|Left encoder (long)|Set selected scale and current root to all channels|
-|Right encoder (turn)| Change parameter value|
-|Right encoder (press)| Select next parameter|
+|Left encoder (turn)| Select channel, or note in scale in scale edit mode|
+|Left encoder (press)| Increment channel by one|
+ Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode||Up|Octave +1 for current channel|
 |Up|Octave +1 for current channel|
 |Down|Octave -1 for current channel|
 
@@ -208,31 +207,34 @@ The output accuracy should be excellent, however some more work may be necessary
 |---|---|
 |(scale)|Current scale|
 |`Root`|Root note for scale|
-|`Active notes` | Active notes in the selected scale
-|`update`|`cont` samples and quantizes the input CV continuously, `trig` only when a trigger is received|
-|`transpose`|Offset output note in scale (after quantization)|
-|`octave`|Shift output|
-|`source`|Select CV input used; if not current channel, CV is added to transpose|
-|`fine`|Fine tune the DAC output value|
+|`Active notes` | Active notes in the selected scale |
+|`CV Source`| CV source (CV1 to CV4) for the current channel; if not the current channel, the CV is added tot he Transpose value |
+|`Trigger source`| Trigger input source (TR1 to TR4) for the current channel |
+|`Clock div`| Clocl divider for trigger input |
+|`Octave`| Octave transpose up or down (Up and Down buttons also do this) of output CV for current channel after quantisation |
+|`Transpose`| Semitone transpose up or down of output CV for current channel, after quantisation |
+|`Fine`| Fine tuning control, adjusts the pitch CV for the current channel up or down in tiny increments. |
 
-To invoke turn R encoder when the “active notes” option is selected.
-- L moves cursor, press to toggle on/off
-- up/down button inverts current mask
-- turning R encoder bit-shifts the pattern
-- press R to exit
+### Active note and scale editing
 
-Entering the note editor:
-- press L to enter scale selection
-- Scroll to USER1-USER4, long press L
-- L moves cursors, press on last note to shorten scale, press on empty box to add note at end
-- Turning R adjusts note value
-- up/down don’t do anything, but probably add/substract 128 (i.e. semitone)
-- Press R to exit
+To invoke the active note and scale editor, click the right encoder when the _Active notes_ menu option is selected.
+- turn the left encoder to move the note cursor, click the left encoder to toggle currently selected note on or off
+- Up/Down buttons invert the current note mask
+- turning the right encoder note-shifts the pattern left or right
+- click the right encoder to exit
 
+Using the note editor:
+- use the right encoder to scroll to the top of the menu, and click the right encoder to select the scale. Choose one of the 4 user-editable scales at the beginning of the list of scales. Click the right encoder again to return to menu scrolling mode.
+- Scroll down to _Active notes_ and click the right encoder to invoke the note editor.
+- turn the left encoder to move to the note you wish to edit. Hold down the left encoder, and use the right encoder to edit the pitch value for that note.
+- the length of the scale can be set by navigating to the final note in the scale, and turning the right encoder to shorten or lengthen the scale. In this way, scales with up to 16 microtonal notes are possible.
+- click the right encoder to exit the note editor
+
+***
 
 ## Quadraturia
 
-A quick port of Mutable Instruments [Frames' Easter egg LFO mode](https://github.com/pichenettes/eurorack/tree/master/frames), but adding voltage control over three of the four parameters (as well as frequency/rate) of the LFO). Since the background ISR runs at 16.6KHz instead of 32KHz (128/4) on Frames, the behaviour may not be identical, but it is nonetheless a very useful modulator. For a description of what it might approximately do (assuming I didn't bungle it too much), see the [Frames Manual](http://mutable-instruments.net/modules/frames/manual)...
+Quadrature is a port of of the wavetable quadrature LFO that is available as the "Easter egg" in the Mutable Instruments [Frames module](https://github.com/pichenettes/eurorack/tree/master/frames). However, Quadrature adds voltage control over three of the four LFO parameters (as well as frequency/rate) of the LFO, as in Frames). Because the background ISR ofO+C runs at 16.6KHz instead of 32KHz (128/4) as in on Frames, the behaviour may not be identical, but it is nonetheless a very useful LFO modulator. For more details of how it behaves, see the relevant section of the [Frames Manual](http://mutable-instruments.net/modules/frames/manual).
 
 - Outputs are just raw uint16_t values, these should probably be scaled
 - No input CVs or triggers used
