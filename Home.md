@@ -252,14 +252,31 @@ Setting | Meaning |
 |`SPREAD`|phase or frequency offset between each channel|
 |`COUPLING`|phase-modulation “bleed” between each channel|
 
+***
+
 ## Low-rents
 
 A quick port of the Lorenz generator from the Mutable Instruments Stream Easter egg, plus Rössler generators as well.
+
+***
 
 ## Piqued
 
 A port of the envelop generator functions from Mutable Instruments Peaks.
 
+***
+
+## Dialectic Ping Pong
+
+A port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official peaks firmware, but are available on peaks via the dead Man's Catch alternative firmware). 
+
+***
+
+## Viznutcracker, sweet!
+
+Byte beats implementation.
+
+***
 # Thanks, acknowledgements, and sources of inspiration
 - mxmxmx for creating the module :)
 - Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
@@ -271,6 +288,8 @@ A port of the envelop generator functions from Mutable Instruments Peaks.
 - Note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - Root quantization and output not verified yet
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
+
+***
 
 # Roadmap
 - More flexible quantizer implementation in 4x mode
