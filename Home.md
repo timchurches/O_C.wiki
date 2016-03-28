@@ -1,38 +1,38 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by Max Stadler. O+C was originally designed as a digital ASR (analogue shift register) module, and the original firmware only performed that function. There is still an ASR function, named CopierMaschine, in Ornaments & Crimes, but several other "apps" have been added. An "app" is s function which the module can perform, analogous to "apps" on a smartphone. However, O+C can only run one app at a time, although other apps can be selected in just a few seconds on-the-fly without having to reboot the module or toggle the power. 
+Ornaments & Crimes extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by Max Stadler. O+C was originally designed as a digital ASR (analogue shift register) module, and the original firmware only performed that function. There is still an ASR function, now named _CopierMaschine_, in Ornaments & Crimes, but several other "apps" have been added. An "app" is a mode or specific function for the module, analogous to "apps" on a smartphone. However, O+C can only run one app at a time, although other apps can be selected in just a few seconds, on-the-fly, without having to reboot the module or toggle the power. 
 
 The apps currently available in Ornaments & Crimes are:
-- [CopierMaschine](#ASR) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
-- [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
-- [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
-- [Quantermain](#VierfStSpQuaMo) Quad quantiser for external voltages, or for quad built-in Turing Machines and May-Verhulst logistic map semi-random sources.
-- [Quadraturia](#PolyLfo) Wavetable quadrature LFO
-- [Low-rents](#low-rents) Dual Lorenz and Rössler generators (strange attractors)
-- [Piqued](#piqued) Quad voltage-controlled envelope generator
-- [Dialectic Ping Pong](#bouncing-balls) Quad bouncing ball envelope generators
-- [Viznutcracker sweet](#bytebeats) Quad byte beat equation generators
+- [_CopierMaschine_](#CopierMaschine) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
+- [_Harrington 1200_](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital (gate/trigger) inputs
+- [_Automatonnetz_](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
+- [_Quantermain_](#VierfStSpQuaMo) Quad quantiser for external voltages, or for quad built-in Turing Machines and May-Verhulst logistic map semi-random sources.
+- [_Quadraturia_](#PolyLfo) Wavetable quadrature LFO
+- [_Low-rents_](#low-rents) Dual Lorenz and Rössler generators (strange attractors)
+- [_Piqued_](#piqued) Quad voltage-controlled envelope generator
+- [_Dialectic Ping Pong_](#bouncing-balls) Quad bouncing ball envelope generators
+- [_Viznutcracker, sweet!_](#bytebeats) Quad byte beat equation generators
 
-For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
+For information about the O+C module hardware, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the module uses the popular Teensy v3.1 or v3.2 board and associated firmware, which provides an ARM Cortex M4 processor to run in the Arduino development environment. The on-board 14-bit ADCs (analogue-to-digital converters) on the Teensy ARM chip are used for inputs,but a precision Texas Instruments 16-bit DAC chip is used for outputs. A 128 by 64 pixel monochrome OLED display is used, along with two rotary encoders and two push buttons. There are four digital inputs (gate or trigger inputs), four analogue CV inputs, and four analogue CV outputs. There are no digital (gate/trigger) outputs because these were not needed for the ASR function for which the O+C module was originally designed. 
 
-For some implementation notes, see [here](Implementation-Notes).
+For some implementation notes regarding the Ornaments & Crimes firmware, see [here](Implementation-Notes).
 
 For the poem-mascot for this module, see [here](pity-this-busy-monster,-manunkind).
 
 ### Startup
 The start-up phase is indicated by a line at the bottom of the display which progressively shrinks right-to-left. By default, following start-up phase, the module boots into the last saved app, unless one of the encoders is held down:
-- Left encoder: Boot into calibration mode (unchanged from original)
-- Right encoder: Enter the app selection menu
+- hold down the Left encoder: Boot into calibration mode (unchanged from the original O+C firmware)
+- hold down the Right encoder: Enter the app selection menu
 
 ### App Selection
-The app selection menu can be reached either when the module is powered, or by depressing the right encoder for two seconds or longer (a long press) during normal use.
+The app selection menu can be reached either when the module is first powered on, as described above, or by depressing the right encoder for two seconds or longer (a long press) during normal use.
 
 - Turn the right encoder to select an app
 - Press the right encoder to switch to the selected app
 - Long press the right encoder (>2s) to save the module state and make the selected app the default at the next boot. This also saves the current settings of all apps.
+- Pressing the Up button (the upper button to the right of the display) toggles encoder acceleration on and off (there is no visual indication of this). Encoder acceleration increases the amount by which values are incremented or decremented on each encoder rotational click when you are rapidly spinning the encoder, rather than advancing it slowly one click at a time. This speeds up sweeping across the full range of values, while still retains full precision when moving the encoder one step at a time.
 
-The settings are saved in (written to) the Teensy EEPROM storage and uses a basic form of wear-levelling. EEPROM memory can only be written to a certain number of times before it becomes unreliable. The EEPROM storage on the Teensy 3.x used in O+C is good for at least 100,000 write cycles, and probably a lot more. The wear levelling ensures that each memory location in the EEPROM is only re-written every third time settings are saved. Therefore, you are very unlikely to wear out the EEPROM memory in the Teensy processor in your O+C module with normal use. If you do, then just buy a new Teensy processor (at a cost of about US$20).
-
+The settings are saved in (written to) the Teensy EEPROM storage and uses a basic form of wear-levelling. EEPROM memory can only be written to a certain number of times before it becomes unreliable. The EEPROM storage on the Teensy 3.x used in O+C is good for at least 100,000 write cycles, and probably a lot more. The wear levelling ensures that each memory location in the EEPROM is only re-written every third time settings are saved. Therefore, you are very unlikely to wear out the EEPROM memory in the Teensy processor in your O+C module with normal use. If you do, then just buy a new Teensy processor (at a cost of about US$20)! However, the encoders are more likely to wear out long before you need to do that.
 
 ## CopierMaschine
 Should work the same as the original ASR firmware.
@@ -40,7 +40,7 @@ Some code was moved around and/or bludgeoned to work with the app switching.
 
 ## Harrington 1200
 
-This is a relatively straight-forward implementation of the neo-Riemannian transformations for generating chord progressions.
+This is a relatively straight-forward implementation of the neo-Riemannian transformations for generating chord progressions (.
 
 The mode of the root chord is set in the menu (`mode`) to either major or minor, and the trigger inputs are used to apply the P, L or R transformations. TR1 resets back to the root.
 
@@ -215,7 +215,7 @@ A quick port of the Lorenz generator from the Mutable Instruments Stream Easter 
 
 A port of the envelop generator functions from Mutable Instruments Peaks.
 
-# Thanks...
+# Thanks, acknowledgements, and sources of inspiration and ideas
 - mxmxmx for creating the module :)
 - Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
 - Automatonnetz sequencer heavily inspired by fcd72: https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/
