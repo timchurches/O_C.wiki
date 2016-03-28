@@ -42,7 +42,7 @@ In settings mode, for most of the apps, the right encoder is used to scroll up a
 
 In multi-channel apps, the left encoder selects the setting for which of the four channels (A to D) are currently displayed. All channels remain active in the background, all the time, even while editing settings. In other apps, the left encoder is used to set a root note or a transpose, or to set frequency or rate. Its exact behaviour is noted below in the documentation for each of the apps.
 
-The two buttons tot he right of the display either transpose notes up or down an octave, or increases or decreases frequency or speed in steps of 32 (with a few exceptions for some apps). 
+The two buttons to the right of the display either transpose notes up or down an octave, or increases or decreases frequency or speed in steps of 32 (with a few exceptions for some apps). 
 
 ***
 
@@ -268,7 +268,36 @@ A port of the envelop generator functions from Mutable Instruments Peaks.
 
 ## Dialectic Ping Pong
 
-A port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official peaks firmware, but are available on peaks via the dead Man's Catch alternative firmware). 
+A port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the Dead Man's Catch alternative firmware installed). 
+
+### Controls
+|Control|Function|
+|---|---|
+|Left encoder (turn)| Select channel A to D to edit (all channels always active)|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Up button|Increase gravity by 32|
+|Down button|Decrease gravity by 32|
+
+### Available settings (per-channel)
+
+|Setting | Meaning |
+|---|---|
+|`Gravity`| _g_, the acceleration due to gravity, from 0 (no gravity) to 255 (gravity on a massive alien planet)|
+|`Bounce loss`| The amount of energy lost by the ball at each bounce (0 to 255). Higher values act like a deflated basketball.|
+|`Amplitude` | Initial amplitude (height) of the ball when the envelope is triggered, 0 to 255.|
+|`Velocity`| Initial velocity of the ball when the envelope is triggered - the size of the kick or impulse imparted tot he ball, if you like. Note that high values will cause the ball to bounce off the roof of the gymnasium that houses these envelopes.|
+|`Trigger input`| Trigger input source (TR1 to TR4) for the current channel |
+|`CV1 ->`| Mapping of the CV1 input to a parameter for the selected channel. Values are "off", "grav" (gravity), "bnce" (bounce loss), "ampl" (initial amplitude),  and "vel" (initial velocity).|
+|`CV2 ->`| As for `CV1->`, but for CV2.|
+|`CV3 ->`| As for `CV1->`, but for CV3.|
+|`CV4 ->`| As for `CV1->`, but for CV4.|
+|`Hard reset`| If set to on, the envelope will instantly restart at the currently set initial amplitude, rather than starting from the height that the ball happens to be at the time when the trigger is received.|
+
+### Inputs and outputs
+
+Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for channels A to D appear on outputs A to D respectively.
+
 
 ***
 
