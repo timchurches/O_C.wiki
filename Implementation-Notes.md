@@ -1,16 +1,16 @@
 ## Extended Firmware Implementation Notes
 
 - There's a minimal "app" infrastructure that provides hooks to common events (see APPS.ino)
-- Some things still have to be done manually and it's by no means comprehensive
+- Some things still have to be done manually and the app framework is by no means comprehensive
 
 ## ISR
-Instead of multiple timer ISRs, I implemented a CORE_isr running at 16.666kHz (or 10kHz).
+Instead of multiple timer ISRs, there is a CORE_isr running at 16.666kHz (or 10kHz), which:
 - services the DAC (all four channels at once)
-- Updates the OLED (in 1/8 screen chunks)
-- Scans the ADC (see below)
-- Triggers encoder updates via flags
+- updates the OLED (in 1/8 screen chunks)
+- scans the ADC (see below)
+- triggers encoder updates via flags
 
-The ISR completes in the 60us provided (~10 - 50us), and it is possible to hook this ISR from an app (see the POLYLFO.ino).
+All ISR calls must complete in the 60us window (typically they take between ~10 - 50us, depending on the app running), and it is possible to hook this ISR from an app (see the POLYLFO.ino).
 
 ## ADC
 Using an [extended ADC wrapper](https://github.com/pedvide/ADC) which seems to be part of the standard libs, the ADC is scanned in the core ISR. The read for a channel is started in one pass, and the value read in the next, which starts the next read, etc. This means the raw scan rate is ISR rate / 4 since there are four 4 CV channels. Additionally, the values are smoothed internally to further remove some jitters, so the final rate is
