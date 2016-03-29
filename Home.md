@@ -127,13 +127,15 @@ Try using a rhythm generator, such as the Mutable Instruments Grids module, or t
 
 ### Possible future enhancements 
 
- - Provide an option which outputs the sum, or other linear combinations, of the pitch CVs for the current triad, on output A, instead of the pitch CV for the root note.
+ - Provide an option which outputs the sum, or other linear combinations, of the pitch CVs for the current triad, on output A, instead of the pitch CV for the root note. No idea if that would be musically useful or not, but it can't hurt to try.
+
+ - Work out to what use the CV2 and CV3 inputs might be put.
 
 ***
 
 ## Automatonnetz
 
-This app uses the neo-Riemannian transformations implemented in the Harrington 1200 app (see above), with the sequence of transformations determined not through triggers, but by navigating a 5x5 grid of cells. On each clock input the `dx` (delta x) and `dy` (delta y) - hence "vector" sequencer - values are added to the current position on the grid to determine the next cell. The position simply wraps around when an edge is hit, so "backwards" motion is also possible. The position and movement can also be fractional, allowing for clock divisions and all kinds of patterns.
+This app uses the neo-Riemannian transformations implemented in the Harrington 1200 app (see above), but with the sequence of transformations determined not through triggers for each type of transformation, but rather by navigating a 5x5 grid of cells. On each clock input the `dx` (delta x) and `dy` (delta y) - hence "vector" sequencer - values are added to the current position on the grid to determine the next cell. The position simply wraps around when it reaches the edge of the grid, and "backwards" motion is also possible. The position and movement can also be fractional, allowing for clock divisions and all kinds of patterns.
 
 Each cell of the grid can contain a neo-Riemannian transformation, or a reset, as well as other parameters. In this app, there are three additional transforms available, which can be represented as a combination of the basic three neo-Riemannian transforms:
 
@@ -146,29 +148,31 @@ The implementation computes these in a single transform step however, not sequen
 ### Controls
 |Control|Function|
 |---|---|
-|Left encoder (turn)| Select cell|
-|Left encoder (press)| Toggle between editing overall grid setting or current cell settings|
-|Left encoder (long)| Clear/reset grid (depends on `Clr` setting)|
+|Left encoder (turn)| Select cell in the grid - the 25 cells are accessed sequentially, row-wise.|
+|Left encoder (press)| Toggle between editing overall grid settings or current cell settings|
+|Left encoder (long)| Clear/reset grid (the results of this action depends on `Clr` setting)|
 |Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
 |Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
-|Up|Reset to grid origin (top left-hand corner of grid)|
-|Down|Increment grid by one clock step|
+|Right encoder (long press)|App selection menu|
+|Up button|Reset current cell position to grid origin (top left-hand corner of grid)|
+|Down button|Increment grid position by one clock step|
 
 ### Grid settings
+
 Setting | Meaning |
 | --- | --- |
 `dx` | Amount of movement along x-axis (horizontal) per clock input|
 `dy` | Amount of movement along y-axis (vertical) per clock input|
-`Mode` | Mode of root triad, either `maj` or `min` |
+`Mode` | Musicological mode of root triad, either `maj` or `min` |
 `Oct` | Move outputs up/down in octave steps
-`OutA` | Switch output mode of channel A: `root` outputs root note, `trig` outputs a trigger when the triad is transformed, `arp` arpeggiates the triad, `strm` (strum) arpeggiates the triad once only as soon as the triad transformation has taken place (tip: very useful with the Mutable Instruments Elements or Rings modules, or Braids in "PLUK" mode)
+`OutA` | Switch output mode of channel A: `root` outputs root note, `trig` outputs a trigger whenever the triad output on B, C and D is transformed, `arp` arpeggiates the current triad, `strm` (strum) arpeggiates the triad once only as soon as the triad transformation has taken place (tip: very useful with the Mutable Instruments Elements or Rings modules, or Mutable Instruments Braids in "PLUK" mode)
 `Clr` | Sets how the grid is cleared on a long-press of the left encoder. `zero` clears the grid, `rT` fills with random transforms, `rTev` sets each cell's event to `randT`
 
 ### Per-cell settings
 
 |Setting | Meaning |
 |---|---|
-| `Trfm` | Determines the transform that is applied when this cell is active; special values are `@` (reset) and `*` (no transform)|
+| `Trfm` | Determines the transform which is applied when this cell is active; special values are `@` (reset) and `*` (no transform)|
 | `Offs` | Offset in semitones applied while this cell is active |
 | `Inv` | Inversion of the transformed triad |
 | `Muta` | Mutation event that is applied when the cell is left (i.e. on the next clock after the cell's transform is applied). Valid values are `none` (nothing happens) and `rT` (transform is set to a random value) FIXME: um, what do the other mutations do?|
@@ -177,24 +181,38 @@ Setting | Meaning |
 
 I/O|Function|
 --- | --- |
-TR1 | Clock
-TR2 | Arpeggiator clock (if mode is `arp` or `strm`)
+TR1 | Clock/trigger input to increment steps in the sequencer
+TR2 | Arpeggiator clock (if mode is `arp` or `stem`)
 TR3 | 
 TR4 | If high, inhibits arpeggiator clock
-CV1 | Quantised to root note of triad (before transform)
+CV1 | The voltage on this input is quantised to the root note of triad (before transform) - that is, it provides external voltage control of the root note (same as Harrington 1200)
 CV2 |
 CV3 | 
-CV4 | Modulate triad inversion
-A | Depending on mode: quantiaed root, arppegio/strum, trigger out
-B, C, D | Triad after transformation
+CV4 | Modulate triad inversion (same as Harrington 1200)
+A | Depending on the `OutA` setting: pitch CVs for quantised root note, arppegio/strum, or trigger out
+B, C, D | Pitch CVs for the triad after transformation
+
+### Tips
+
+If you wish to use the vector sequencer to play melodies, then set the TRFM (transform) value for every cell in the grid to * (null transform), and set the `Offs` value for each cell to a specific note offset from the root note that you want to appear in your sequence. Then, as the current cell is moved around the grid by clock/trigger inputs on TR1, the note defined for that cell will be output on output B (with transpositions of the same note sequence on outputs C and D).
+
+### Possible future enhancements 
+
+ - Provide an option which outputs the sum, or other linear combinations, of the pitch CVs for the current triad, on output A, instead of the pitch CV for the root note. No idea if that would be musically useful or not, but it can't hurt to try.
+
+ - Work out to what use the CV2 and CV3 inputs might be put.
+
+ - Provide a mode (or a separate app) that permits 4 independent grids of specific note values to be defined (one of each output channel), so that the apps can act as a vector sequencer outputting 4 distinct "melodies".
 
 ***
 
 ## Quantermain
 
-Initially, this was more of a test of the app "framework" using the same quantisation as the original O+C ASR firmware, but on four independent channels. It has now been extended to integrate the quantiser from the Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) module, which allows for more flexible scales (48 are included).
+Initially, this was more of a test of the app "framework" using the same quantisation as the original O+C ASR firmware, but on four independent channels. It has now been extended to integrate the quantiser from the Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) module, which allows for more flexible scales (48 are included, plus 4 user-definable scales).
 
-The output accuracy should be excellent, however some more work may be necessary to calibrate the input side to get better accuracy. The input side uses the Teensy internal ADCs.
+The output accuracy should be excellent due to the use of a precision Texas Instruments 16-bit DAC, however some more work may be necessary to calibrate the input side to get better accuracy. The input side uses the Teensy internal ADCs, with 12 bits of effective resolution.
+
+### Input/output assignment
 
 |Channel|I/O
 |---|---|
