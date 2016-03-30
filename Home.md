@@ -145,6 +145,17 @@ Each cell of the grid can contain a neo-Riemannian transformation, or a reset, a
 
 The implementation computes these in a single transform step however, not sequentially.
 
+// Drive the tonnetz transformations from a grid of cells that contain the type
+// of transformation and other goodies. Instead of stepping through the grid
+// linearly on each clock, at vector (dx, dy) is used to determine the next
+// cell. The cell coordinates use fixed-point internally with a configurable
+// sub-step accuracy.
+// 
+// Since the grid is 5x5 and the sub-step accuracy a power-of-two, they might
+// not align correctly so there is a cumulative error. As a work-around, the
+// grid is given an epsilon and the selectable steps are restricted. Using odd
+// dimensions should mean that each cell is reached eventually.
+
 ### Controls
 |Control|Function|
 |---|---|
@@ -175,7 +186,18 @@ Setting | Meaning |
 | `Trfm` | Determines the transform which is applied when this cell is active; special values are `@` (reset) and `*` (no transform)|
 | `Offs` | Offset in semitones applied while this cell is active |
 | `Inv` | Inversion of the transformed triad |
-| `Muta` | Mutation event that is applied when the cell is left (i.e. on the next clock after the cell's transform is applied). Valid values are `none` (nothing happens) and `rT` (transform is set to a random value) FIXME: um, what do the other mutations do?|
+| `Muta` | Mutation event that is applied when the cell is left (i.e. on the next clock after the cell's transform is applied). Valid values are shown in the table below. Note that this setting makes the grid self-modifying as the current cell traverses it!|
+
+|`Muta` setting | Action |
+|---------------|--------|
+| `none`        | nothing happens |
+| `rT__`        | The transformation for this cell is set to a random value. |
+| `r_O_`        | The transposition for this cell is set to a random value. |
+| `rTO_`        | The transformation and the transposition for this cell is set to a random value. |
+| `r__I`        | The inversion for this cell is set to a random value. |
+| `r_OI`        | The transposition and the inversion for this cell is set to a random value. |
+| `rTOI`        | The transformation, the transposition and the inversion for this cell is set to a random value. |
+
 
 ### Input/output assignment
 
@@ -191,6 +213,10 @@ CV3 |
 CV4 | Modulate triad inversion (same as Harrington 1200)
 A | Depending on the `OutA` setting: pitch CVs for quantised root note, arppegio/strum, or trigger out
 B, C, D | Pitch CVs for the triad after transformation
+
+### Screensaver display
+
+Similar to Harrington 1200 app, the current triad (output as pitch CVs on the B, C and D sockets) is shown graphically on a pitch circle on the left. On the right, the last few vector moves are shown as a "snake". The current output triad is also displayed.
 
 ### Tips
 
@@ -210,16 +236,16 @@ If you wish to use the vector sequencer to play melodies, then set the TRFM (tra
 
 Initially, this was more of a test of the app "framework" using the same quantisation as the original O+C ASR firmware, but on four independent channels. It has now been extended to integrate the quantiser from the Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) module, which allows for more flexible scales (48 are included, plus 4 user-definable scales).
 
-The output accuracy should be excellent due to the use of a precision Texas Instruments 16-bit DAC, however some more work may be necessary to calibrate the input side to get better accuracy. The input side uses the Teensy internal ADCs, with 12 bits of effective resolution.
+The output accuracy should be excellent due to the use of a precision Texas Instruments 16-bit DAC, however some more work may be necessary to calibrate the input side to get optimal accuracy. The input side uses the Teensy internal ADCs, with 12 bits of effective resolution, which should be more than enough for almost all purposes.
 
 ### Input/output assignment
 
-|Channel|I/O
+|I/O | Function |
 |---|---|
-|1| TR1 + CV1 -> A
-|2| TR2 + CV2 -> B
-|3| TR3 + CV3 -> C
-|4| TR4 + CV4 -> D
+|A| Output voltage for channel A (quantised if quantisation is enabled) |
+|B| Output voltage for channel B (quantised if quantisation is enabled) |
+|C| Output voltage for channel C (quantised if quantisation is enabled) |
+|D| Output voltage for channel D (quantised if quantisation is enabled) |
 
 ### Controls
 |Control|Function|
