@@ -242,6 +242,8 @@ The output accuracy should be excellent due to the use of a precision Texas Inst
 
 |I/O | Function |
 |---|---|
+|TR1, TR2, TR3 & TR4 | Mappable as the trigger input for each channel A to D, independently |
+|CV1, CV2, CV3 & CV4 | Mappable as the external CV input to be quantised for each channel A to D, independently | 
 |A| Output voltage for channel A (quantised if quantisation is enabled) |
 |B| Output voltage for channel B (quantised if quantisation is enabled) |
 |C| Output voltage for channel C (quantised if quantisation is enabled) |
@@ -252,10 +254,11 @@ The output accuracy should be excellent due to the use of a precision Texas Inst
 |---|---|
 |Left encoder (turn)| Select channel, or note in scale in scale edit mode|
 |Left encoder (press)| Increment channel by one|
- Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
-|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode||Up|Octave +1 for current channel|
-|Up|Octave +1 for current channel|
-|Down|Octave -1 for current channel|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Right encoder (long press)|App selection menu|
+|Up button|Transpose up one octave for currently displayed channel|
+|Down button|Transpose down one octave for current displayed channel|
 
 ### Available settings (per-channel)
 |Setting | Meaning |
@@ -263,10 +266,10 @@ The output accuracy should be excellent due to the use of a precision Texas Inst
 |(scale)|Current scale|
 |`Root`|Root note for scale|
 |`Active notes` | Active notes in the selected scale |
-|`CV Source`| CV source (CV1 to CV4) for the current channel; if not the current channel, the CV is added tot he Transpose value |
+|`CV Source`| external CV source (CV1 to CV4) or internal value source (Turing Machine or logistic map) for the current channel|
 |`Trigger source`| Trigger input source (TR1 to TR4) for the current channel |
-|`Clock div`| Clocl divider for trigger input |
-|`Octave`| Octave transpose up or down (Up and Down buttons also do this) of output CV for current channel after quantisation |
+|`Clock div`| Clock divider for the trigger input selected for the current channel (note: the same trigger source may have different clock dividers set in each channel)|
+|`Octave`| Octave transposition up or down (Up and Down buttons also do this) of output CV for current channel, after quantisation |
 |`Transpose`| Semitone transpose up or down of output CV for current channel, after quantisation |
 |`Fine`| Fine tuning control, adjusts the pitch CV for the current channel up or down in tiny increments. |
 
