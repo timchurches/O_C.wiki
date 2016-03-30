@@ -314,6 +314,10 @@ Using the note editor:
 - the length of the scale can be set by navigating to the final note in the scale, and turning the right encoder to shorten or lengthen the scale. In this way, scales with up to 16 microtonal notes are possible.
 - click the right encoder to exit the note editor
 
+### Screensaver display
+
+Four little boxes jump up and down, representing the pitch CV output on each of the four channels.
+
 ### Tips
 
 You can disable quantisation on each channel by setting the scale to `Off`. When in clocked mode (that is, `Trigger source` is set to TR1, TR2, TR3 or TR4), then that channel acts as a traditional sample-and-hold (S&H), without any voltage droop, of course. Thus, Quantermain can act as a quad S&H if you want. The only limitation is that the effective maximum sample rate is about 1 kHz, even if the clock/trigger signal you give it is at a higher frequency. This is because the ADCs are only read at an effective rate of about 1 kHz.
@@ -328,15 +332,14 @@ Quadraturia is a port of of the quadrature wavetable LFO that is available as th
 
 Internally, there are four LFOs (LFO1 to LFO4), with LFO2 to 4 running at some ratio of the (master) frequency of LFO1 (by default, that ratio is one, so all the LFOs run at the same frequency). The wave shape, phase of frequency modulation of LFO2 to 4 can be changed, relative to those parameters for LFO1, using the Shape spread, phase/frequency spread and coupling controls (see table below).
 
-
 |IO|Function|
 |---|---|
+| TR1 | Reset phase  (all LFOs)|
+| TR2 | Freeze (all LFOs stop in their tracks and hold current value while TR2 is high)|
 | CV1 | Master frequency |
 | CV2 | Wave shape |
 | CV3 | Shape spread |
 | CV4 | Coupling |
-| TR1 | Reset phase  (all LFOs)|
-| TR2 | Freeze (all LFOs stop in their tracks and hold current value while TR2 is high)|
 |A, B, C, D | LFO channel outputs |
 
 ### Settings
@@ -373,7 +376,69 @@ Try mixing the some of the outputs with a DC-coupled mixer (such as the Mutable 
 
 ## Low-rents
 
-A quick port of the Lorenz generator from the Mutable Instruments Stream Easter egg, plus Rössler generators as well.
+Low-rents is a port of the [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system) modulation generator from the "Easter egg" in the Mutable Instruments [Streams](http://mutable-instruments.net/modules/streams) module, to which [Rössler attractors](https://en.wikipedia.org/wiki/Rössler_attractor) have been added. 
+
+Two independent function generators are provided, each calculating both the Lorenz and Rössler functions simultaneously, with the rate/speed of each independently settable. Both the Lorenz and the Rössler functions output three values (_x_, _y_ & _z_), and various combinations of these can be mapped to the four output channels. The chaotic strange attractors work best as slow modulation functions.
+
+|IO|Function|
+|---|---|
+| TR1 | Reset phase of generator 1|
+| TR2 | Reset phase of generator 2|
+| TR3 | Rest phase of both generators |
+| TR4 | Freeze (both generators stop in their tracks and hold current value while TR4 is high)|
+| CV1 | Frequency/speed of generator 1 |
+| CV2 | Rho or c parameter for generator 1 |
+| CV3 | Frequency/speed of generator 2 |
+| CV4 | Rho or c parameter for generator 2 |
+|A, B, C, D | Mappable outputs from the two generators (see table below) |
+
+### Settings
+
+|Setting | Meaning |
+| --- | --- |
+|`Freq 1` | Frequency/speed of generator 1, range is 0-255|
+|`Freq 2` | Frequency/speed of generator 2, range is 0-255|
+|`Rho/c 1`| Rho (for Lorenz attractor) or c (for the Rössler attractor) parameters for generator 1|
+|`Rho/c 2`| Rho (for Lorenz attractor) or c (for the Rössler attractor) parameters for generator 2|
+|`out A` | output mapping for output A. Available choices shown in the table below. |
+|`out B` | output mapping for output B. Available choices shown in the table below. |
+|`out C` | output mapping for output C. Available choices shown in the table below. |
+|`out D` | output mapping for output D. Available choices shown in the table below. |
+
+|Output mapping value | Meaning |
+|-----|------|
+|  `Lx1` | Generator 1 Lorenz attractor _x_ value |
+|  `Ly1` | Generator 1 Lorenz attractor _y_ value |
+|  `Lz1` | Generator 1 Lorenz attractor _z_ value |
+|  `Lx2` | Generator 2 Lorenz attractor _x_ value |
+|  `Ly2` | Generator 2 Lorenz attractor _y_ value |
+|  `Lz2` | Generator 2 Lorenz attractor _z_ value |
+|  `Rx1` | Generator 1 Rössler attractor _x_ value |
+|  `Ry1` | Generator 1 Rössler attractor _y_ value |
+|  `Rz1` | Generator 1 Rössler attractor _z_ value |
+|  `Rx2` | Generator 2 Rössler attractor _x_ value |
+|  `Ry2` | Generator 2 Rössler attractor _y_ value |
+|  `Rz2` | Generator 2 Rössler attractor _z_ value |
+|  `Lx1+Rx1` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 1 Rössler attractor _x_ value | 
+|  `Lx1+Rz1` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 1 Rössler attractor _z_ value |
+|  `Lx1+Ly2` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 2 Lorenz attractor _y_ value |
+|  `Lx1+Lz2` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 2 Lorenz attractor _z_ value |
+|  `Lx1+Rx2` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 2 Rössler attractor _x_ value |
+|  `Lx1+Rz2` | Sum of Generator 1 Lorenz attractor _x_ value and Generator 2 Rössler attractor _z_ value |
+|  `Lx1xLy1` | Bit-wise XOR of Generator 1 Lorenz attractor _x_ value and Generator 1 Lorenz attractor _y_ value |
+|  `Lx1xLx2` | Bit-wise XOR of Generator 1 Lorenz attractor _x_ value and Generator 2 Lorenz attractor _x_ value | 
+|  `Lx1xRx1` | Bit-wise XOR of Generator 1 Lorenz attractor _x_ value and Generator 1 Rössler attractor _x_ value |
+|  `Lx1xRx2` | Bit-wise XOR of Generator 1 Lorenz attractor _x_ value and Generator 2 Rössler attractor _x_ value |
+
+The Rho and c parameters for the Lorenz and Rössler attractors respectively determine the degree of variability in the chaotic generator system. Note that the values have been constrained so that the functions do not collapse, but some combinations of extreme settings may cause the generator functions to collapse completely. If this happens, change the Rho/c setting and send a rest pulse to the relevant trigger input to reset the function generator.
+
+## Screensaver display
+
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+ 
+### Tips
+
+If you have an oscilloscope capable of displaying X/Y (vectorscope) signals, try patching pairs of the _x_, _y_ and _z_ outputs from either type of generator into it to observe the classic strange attractor patterns.
 
 ***
 
@@ -415,6 +480,9 @@ A port of the bouncing ball envelope generators from the Mutable Instruments Pea
 
 Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for channels A to D appear on outputs A to D respectively.
 
+## Screensaver display
+
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
 
 ***
 
