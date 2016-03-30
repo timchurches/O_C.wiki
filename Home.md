@@ -96,7 +96,9 @@ see [here](https://github.com/timchurches/O_C/wiki#active-note-and-scale-editing
 
 Four little boxes jump up and down, representing the pitch CV output on each of the four channels.
 
-### Possible future enhancements: find substitute for "notes-per-scale" parameter / CV3.
+### Possible future enhancements: 
+
+find substitute for "notes-per-scale" parameter / CV3.
 
 ***
 
