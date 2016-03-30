@@ -324,23 +324,50 @@ Disabling quantisation when using a Turing Machine or Logistic map as a source a
 
 ## Quadraturia
 
-Quadraturia is a port of of the quadrature wavetable LFO that is available as the "Easter egg" in the Mutable Instruments [Frames](https://github.com/pichenettes/eurorack/tree/master/frames) module. However, Quadraturia adds voltage control over three of the four LFO parameters (as well as CV control of frequency/rate of the LFO, as in Frames). Because the background ISR of O+C runs at 16.6KHz instead of 32KHz (128/4) as in Frames, the behaviour of Quadraturia may not be identical to the Frames Easter egg, but it should be very close, and is nonetheless a very useful and flexible source of modulation voltages. For more details of how the Frames Easter egg LFO behaves, see the relevant section of the [Frames Manual](http://mutable-instruments.net/modules/frames/manual).
+Quadraturia is a port of of the quadrature wavetable LFO that is available as the "Easter egg" in the Mutable Instruments [Frames](https://github.com/pichenettes/eurorack/tree/master/frames) module. However, Quadraturia adds voltage control over three of the four LFO parameters (as well as CV control of frequency/rate of the LFO, as in Frames). Because the background ISR of O+C runs at 16.6KHz instead of 32KHz as in Frames, the behaviour of Quadraturia may not be identical to the Frames Easter egg, but it should be very close, and is nonetheless a very useful and flexible source of modulation voltages. For more details of how the Frames Easter egg LFO behaves, see the relevant section of the [Frames Manual](http://mutable-instruments.net/modules/frames/manual).
 
-- Outputs are just raw uint16_t values, these should probably be scaled
-- No input CVs or triggers used
+Internally, there are four LFOs (LFO1 to LFO4), with LFO2 to 4 running at some ratio of the (master) frequency of LFO1 (by default, that ratio is one, so all the LFOs run at the same frequency). The wave shape, phase of frequency modulation of LFO2 to 4 can be changed, relative to those parameters for LFO1, using the Shape spread, phase/frequency spread and coupling controls (see table below).
+
 
 |IO|Function|
 |---|---|
-|A, B, C, D | LFO channels
+| CV1 | Master frequency |
+| CV2 | Wave shape |
+| CV3 | Shape spread |
+| CV4 | Coupling |
+| TR1 | Reset phase  (all LFOs)|
+| TR2 | Freeze (all LFOs stop in their tracks and hold current value while TR2 is high)|
+|A, B, C, D | LFO channel outputs |
 
 ### Settings
+
 Setting | Meaning |
 | --- | --- |
-|`FREQ` | Frequency, range is 0-255 |
-|`SHAPE`| controls the waveform|
-|`SHAPE SPREAD`|difference in wavetable position between each channel|
-|`SPREAD`|phase or frequency offset between each channel|
-|`COUPLING`|phase-modulation “bleed” between each channel|
+|`Coarse` or `Fine` (frequency) | Frequency, range is 0-255 for coarse adjustment, and each unit of the coarse adjustment is divided into 256 steps for fine adjustment |
+|`Shape`| controls the shape of the primary waveform (LFO1), as shown in the preview waveform|
+|`Shape spread`| sets the difference in wavetable position between each channel (and thus the differences in the wave shape for chennels B, C and D.|
+|`Phase/frq spread`| sets the phase or frequency offset between each channel. Values greater than zero cause the phase to be offset incrementally in channels B, C and D wrt channel A. Values less than zero cause a progressive frequency shift (detune) across channels B, C and D wrt channel A.|
+|`Coupling`| sets the degree of phase-modulation “bleed” between each successive channel.|
+| `B freq ratio` | sets the frequency ratio at which LFO2 (channel B) runs wrt the master LFO (LFO1, channel A). The default is `unity`, so that it runs at the same frequency as channel A. Available ratios are 4/5, 2/3, 3/5, 1/2, 2/5, 1/3, 1/4, 1/5, 1/6, 1/7, 1/8, 1/9, 1/10, 1/11, 1/12, 1/13, 1/14, 1/15 and 1/16.|
+| `C freq ratio` | does the same as `B freq ratio`, except for the channel C LFO.|
+| `D freq ratio` | _likewise_ |
+| `B XOR A` | if enabled causes the 16 bits of the channel B LFO current value to be bit-wise XORed with the bits of the channel A LFO current value before being output on channel B. |
+| `C XOR B` |  if enabled causes the 16 bits of the channel C LFO current value to be bit-wise XORed with the bits of the channel B LFO current value (prior to it being XORed with channel A if `B XOR A` is also enabled) before being output on channel C. |
+| `D XOR C` |  if enabled causes the 16 bits of the channel D LFO current value to be bit-wise XORed with the 16 bits of the channel C LFO current value (prior to it being XORed with channel B if `C XOR B` is also enabled) before being output on channel D. |
+
+## Screensaver display
+
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+ 
+### Tips
+
+Try mixing the some of the outputs with a DC-coupled mixer (such as the Mutable Instruments Shades or Links modules) in order to create even more complex waveforms. 
+
+### Possible future enhancements 
+
+ - provide a cumulative internal channel mixing function, similar to the QUAD mode for the alternative firmware for the [XAOC Batumi](http://xaocdevices.com/main/batumi/) module. Possibly provide voltage control over the mixing levels for each channel.
+ 
+ - add a tap tempo facility, using the tap tempo synchronisation algorithm from the Mutable Instruments Peaks module.
 
 ***
 
