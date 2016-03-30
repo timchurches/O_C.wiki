@@ -57,7 +57,7 @@ Some code was moved around and/or bludgeoned to work with the app switching.
 
 ## Harrington 1200
 
-This is a relatively straight-forward implementation of neo-Riemannian transformations for generating triad (three note chord) progressions (see the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section below for more details on neo-Riemannian music theory).
+This is a relatively straight-forward implementation of neo-Riemannian transformations for generating triad (three note chord) progressions (see the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document for more details on neo-Riemannian music theory).
 
 In settings mode, the top line of the display shows, from left to right:
  - the current root note for the root (initial) chord
@@ -123,7 +123,7 @@ Tip: for a pretty display, patch the output of an LFO into CV1 in order to rapid
 
 ### Tips
 
-Try using a rhythm generator, such as the Mutable Instruments Grids module, or the ALM/Busy Circuits Pamela's Workout module, or the Rebel Technology Stoicheia module, or some combination of clock division and logic modules, to trigger the P, L and R transformations (via trigger inputs TR2, TR3 and TR4) in varying patterns to create a variety of chord progressions that may or may not be musically pleasing, or interesting, or horrifying.
+Try using a rhythm generator, such as the Mutable Instruments [Grids](http://mutable-instruments.net/modules/grids) module, or the ALM/Busy Circuits [Pamela's Workout](http://busycircuits.com/alm001/) module, or the Rebel Technology [Stoicheia](http://www.rebeltech.org/products/stoicheia/) module, or some combination of clock division and logic modules, to trigger the P, L and R transformations (via trigger inputs TR2, TR3 and TR4) in varying patterns to create a variety of chord progressions that may or may not be musically pleasing, or interesting, or horrifying.
 
 ### Possible future enhancements 
 
@@ -279,8 +279,26 @@ When used as a voltage quantiser, for each of the four independent channels, the
 
 When the `CV source` is set to `Turing` or `Lgstc`, instead of reading a voltage on one of the CV inputs (CV1 to CV4), an internally generated value is used instead (for that channel - you can use Turing or Logistic internal sources on some channels and external CV sources on others).
 
-The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found at the end of this documentation.
-  
+The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found in the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document.
+
+If a Turing Machine has been selected as as the `CV Source`, then the following additional settings are made available:
+
+|Setting | Meaning |
+|---|---|
+| `LFSR length` | Length of the linear feedback shift register, in bits, range 2 to 32 |
+| `LFSR p` | Probability that the least significant bit will be flipped when it to copied |
+| `LFSR range' | The range or span of notes available to the LFSR (Turing Machine) to select a note from |
+
+If a Logistic Map has been selected as as the `CV Source`, then the following additional settings are made available:
+
+|Setting | Meaning |
+|---|---|
+| `Logistic r` | The r coefficient for the [logistic mapping equation](https://en.wikipedia.org/wiki/Logistic_map) |
+| `Logistic range` |  The range or span of notes available to the Logistic Map from which to select a note|
+| `Logistic seed` | The seed value to initialise the logistic map (has very little effect, but different values result in different sequences) |
+
+Note that the Turing Machine and Logistic Map sources require clock inputs to make then step, and they do not operate when `Trigger source` is set to `cont`.  
+
 ### Active note and scale editing
 
 To invoke the active note and scale editor, click the right encoder when the _Active notes_ menu option is selected.
@@ -296,11 +314,17 @@ Using the note editor:
 - the length of the scale can be set by navigating to the final note in the scale, and turning the right encoder to shorten or lengthen the scale. In this way, scales with up to 16 microtonal notes are possible.
 - click the right encoder to exit the note editor
 
+### Tips
+
+You can disable quantisation on each channel by setting the scale to `Off`. When in clocked mode (that is, `Trigger source` is set to TR1, TR2, TR3 or TR4), then that channel acts as a traditional sample-and-hold (S&H), without any voltage droop, of course. Thus, Quantermain can act as a quad S&H if you want. The only limitation is that the effective maximum sample rate is about 1 kHz, even if the clock/trigger signal you give it is at a higher frequency. This is because the ADCs are only read at an effective rate of about 1 kHz.
+
+Disabling quantisation when using a Turing Machine or Logistic map as a source allows the output for that channel to act as a semi-random modulation source.
+
 ***
 
 ## Quadraturia
 
-Quadrature is a port of of the wavetable quadrature LFO that is available as the "Easter egg" in the Mutable Instruments [Frames module](https://github.com/pichenettes/eurorack/tree/master/frames). However, Quadrature adds voltage control over three of the four LFO parameters (as well as frequency/rate) of the LFO, as in Frames). Because the background ISR ofO+C runs at 16.6KHz instead of 32KHz (128/4) as in on Frames, the behaviour may not be identical, but it is nonetheless a very useful LFO modulator. For more details of how it behaves, see the relevant section of the [Frames Manual](http://mutable-instruments.net/modules/frames/manual).
+Quadraturia is a port of of the quadrature wavetable LFO that is available as the "Easter egg" in the Mutable Instruments [Frames](https://github.com/pichenettes/eurorack/tree/master/frames) module. However, Quadraturia adds voltage control over three of the four LFO parameters (as well as CV control of frequency/rate of the LFO, as in Frames). Because the background ISR of O+C runs at 16.6KHz instead of 32KHz (128/4) as in Frames, the behaviour of Quadraturia may not be identical to the Frames Easter egg, but it should be very close, and is nonetheless a very useful and flexible source of modulation voltages. For more details of how the Frames Easter egg LFO behaves, see the relevant section of the [Frames Manual](http://mutable-instruments.net/modules/frames/manual).
 
 - Outputs are just raw uint16_t values, these should probably be scaled
 - No input CVs or triggers used
