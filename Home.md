@@ -145,17 +145,6 @@ Each cell of the grid can contain a neo-Riemannian transformation, or a reset, a
 
 The implementation computes these in a single transform step however, not sequentially.
 
-// Drive the tonnetz transformations from a grid of cells that contain the type
-// of transformation and other goodies. Instead of stepping through the grid
-// linearly on each clock, at vector (dx, dy) is used to determine the next
-// cell. The cell coordinates use fixed-point internally with a configurable
-// sub-step accuracy.
-// 
-// Since the grid is 5x5 and the sub-step accuracy a power-of-two, they might
-// not align correctly so there is a cumulative error. As a work-around, the
-// grid is given an epsilon and the selectable steps are restricted. Using odd
-// dimensions should mean that each cell is reached eventually.
-
 ### Controls
 |Control|Function|
 |---|---|
@@ -342,6 +331,18 @@ Internally, there are four LFOs (LFO1 to LFO4), with LFO2 to 4 running at some r
 | CV4 | Coupling |
 |A, B, C, D | LFO channel outputs |
 
+### Controls
+
+|Control|Function|
+|---|---|
+|Left encoder (turn)| Increase or decrease frequency of master LFO|
+|Left encoder (press)| Toggle frequency control between Coarse and Fine control.|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Right encoder (long press)|App selection menu|
+|Up button|Increment frequency by 32|
+|Down button|Decrement frequency by 32|
+
 ### Settings
 
 Setting | Meaning |
@@ -391,6 +392,17 @@ Two independent function generators are provided, each calculating both the Lore
 | CV3 | Frequency/speed of generator 2 |
 | CV4 | Rho or c parameter for generator 2 |
 |A, B, C, D | Mappable outputs from the two generators (see table below) |
+
+### Controls 
+|Control|Function|
+|---|---|
+|Left encoder (turn)| Increase or decrease frequency of currently selected generator (1 or 2)|
+|Left encoder (press)| Toggle currently selected generator frequency control|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Right encoder (long press)|App selection menu|
+|Up button|Increment frequency of currently selected generator  by 32|
+|Down button|Decrement frequency of currently selected generator by 32|
 
 ### Settings
 
@@ -458,6 +470,7 @@ A port of the bouncing ball envelope generators from the Mutable Instruments Pea
 |Left encoder (turn)| Select channel A to D to edit (all channels always active)|
 |Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
 |Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Right encoder (long press)|App selection menu|
 |Up button|Increase gravity by 32|
 |Down button|Decrease gravity by 32|
 
