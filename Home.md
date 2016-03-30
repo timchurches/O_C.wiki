@@ -266,13 +266,21 @@ The output accuracy should be excellent due to the use of a precision Texas Inst
 |(scale)|Current scale|
 |`Root`|Root note for scale|
 |`Active notes` | Active notes in the selected scale |
-|`CV Source`| external CV source (CV1 to CV4) or internal value source (Turing Machine or logistic map) for the current channel|
-|`Trigger source`| Trigger input source (TR1 to TR4) for the current channel |
+|`CV Source`| external CV source (CV1 to CV4) or internal value source (Turing Machine or Lgstc (logistic map) for the current channel|
+|`Trigger source`| Trigger input source (TR1 to TR4, or `cont` for continuous quantisation) for the current channel |
 |`Clock div`| Clock divider for the trigger input selected for the current channel (note: the same trigger source may have different clock dividers set in each channel)|
 |`Octave`| Octave transposition up or down (Up and Down buttons also do this) of output CV for current channel, after quantisation |
 |`Transpose`| Semitone transpose up or down of output CV for current channel, after quantisation |
 |`Fine`| Fine tuning control, adjusts the pitch CV for the current channel up or down in tiny increments. |
 
+### Method of operation
+
+When used as a voltage quantiser, for each of the four independent channels, the Quantermain app reads an input voltage from the CV source set for that channel and quantises it to the scale and notes set for that channel, and then applies any post-quantisation transpositions that have been specified. Voltages are read an a new quantised voltage is output when the trigger source specified for that channel fires (rising edge of the trigger, clock or gate signal), unless `Trigger source` is set to `cont`, in which case quantisation is performed continuously on the input voltage. The latency from receipt of a trigger to output of a newly quantised note is under 100 microseconds, and is typically about 50 microseconds. In continuous quantisation mode, the input voltage is read at an effective rate of about 1 kHz, thus quantisation of the input occurs approximately once every millisecond.
+
+When the `CV source` is set to `Turing` or `Lgstc`, instead of reading a voltage on one of the CV inputs (CV1 to CV4), an internally generated value is used instead (for that channel - you can use Turing or Logistic internal sources on some channels and external CV sources on others).
+
+The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found at the end of this documentation.
+  
 ### Active note and scale editing
 
 To invoke the active note and scale editor, click the right encoder when the _Active notes_ menu option is selected.
