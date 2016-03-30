@@ -1,6 +1,6 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. O+C was originally designed as a digital ASR (analogue shift register) module, and the original firmware only performed that function. There is still a quantizing ASR function, now named _CopierMaschine_, in Ornaments & Crimes, but several other "apps" have been added. An "app" is a mode or specific function for the module, somewhat analogous to "apps" on a smartphone. O+C can only run one "app" at a time (of course), but other apps can be selected in just a few seconds, on-the-fly, without having to reboot the module or toggle the power. 
+Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. O+C was originally designed as a digital ASR (analogue shift register) module, and the original firmware only performed that function. There is still a quantizing ASR function, now named _CopierMaschine_, in Ornaments & Crimes, but several other "apps" have been added. An "app" is a mode or specific function for the module, which can be selected in just a few seconds, on-the-fly, without having to reboot the module or toggle the power. 
 
 The apps currently available in Ornaments & Crimes are:
 - [_CopierMaschine_](#copiermaschine) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
@@ -13,8 +13,9 @@ The apps currently available in Ornaments & Crimes are:
 - [_Dialectic Ping Pong_](#dialectic-ping-pong) is a quad bouncing ball envelope generator
 - [_Viznutcracker, sweet!_](#bytebeats) is a quad "byte beat" equation generator
 
-For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the module uses the popular Teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4), which can be programmed with just a micro-usb cable, and using the popular open-source Arduino development environment and the "teensyduino" add-on. The hardware specs, also in brief, are as follows:
+For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
+- teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4).
 - 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, 'in-the-loop' compensated, for best DC accuracy. 
 - 4x CV inputs, -3.5v / +6.5v, 12bit, 100k input impedance.
 - 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
@@ -22,12 +23,10 @@ For information about the O+C module **hardware**, including DIY build details, 
 - two push buttons.
 - 128x64 1.3" OLED display.
 - trigger-to-quantized-output latency < 100us
-- 16.6kHz internal timer / 120MHz CPU
+- apps use 16.6kHz internal timer (CPU overclocked to 120MHz)
 - ca. 85mA (@ 12V)
 
-(There are no digital (gate/trigger) outputs because these were not needed for the ASR function for which the O+C module was originally designed.) For some implementation notes regarding the Ornament + Crime hardware and the Ornaments & Crimes firmware, see [here](Implementation-Notes).
-
-The poem-mascot for this module is [here](pity-this-busy-monster,-manunkind).
+For some implementation notes regarding the Ornament + Crime hardware and the Ornaments & Crimes firmware, see [here](Implementation-Notes). (The poem-mascot for this module is [here](pity-this-busy-monster,-manunkind).)
 
 ### Startup
 
@@ -60,6 +59,7 @@ The two buttons to the right of the display (the Up and Down buttons) either tra
 ***
 
 ## CopierMaschine
+
 Works much the same as the original quantising ASR firmware. Except, it now incorporates some of the new/improved quantiser features, including a larger selection of (editable) preset scales as well as advanced user-scale-edit options (for details, see the [Quantermain](#quantermain) "app" below). 
 
 In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a pulse into the leftmost digital input (**TR1**), and some CV signal (LFO, ADSR, etc) into the leftmost CV input (**CV1**): on receiving a/the clock, the DAC outputs will be updated, ASR-style: the current sample (`S(0)`) will be present at output A, the previous samples shifted down the remaining outputs (`S(-1) > B, S(-2) > C, S(-3) > D`). The ASR mode features additional parameters, including a rudimentary "delay"; "hold" ("freeze" the pattern: internally, it's a ring buffer); and transposition by semitones. 
@@ -88,7 +88,9 @@ In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a 
 |Up button|Transpose up: one octave|
 |Down button|Transpose down: one octave|
 
-### Scale edit: see [here](https://github.com/timchurches/O_C/wiki#active-note-and-scale-editing) (user-scales are shared across apps).
+### Scale edit: 
+
+see [here](https://github.com/timchurches/O_C/wiki#active-note-and-scale-editing) (user-scales are shared across apps).
 
 ### Screensaver display
 
