@@ -1,6 +1,6 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function, now named _CopierMaschine_, in Ornaments & Crimes, but several other "apps" have been added (on-the-fly, without having to reboot the module or toggle the power). 
+Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function, now named _CopierMaschine_, in Ornaments & Crimes, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). 
 
 The apps currently available in Ornaments & Crimes are:
 - [_CopierMaschine_](#copiermaschine) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
