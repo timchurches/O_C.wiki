@@ -488,7 +488,9 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Viznutcracker, sweet!
 
-Byte beats implementation.
+This is a experimental implementation of several byte beats signal generators. "Byte beats" are equations, expressed usually as a single line of programme code, typically involving various bit-level operators, which when evaluated with an incrementing phase value at audio rates produces all manner of digital noise, some of which sounds musical, or at least, interesting. The output, if used as an audio signal, usually needs to be fairly heavily filtered through a low-pass filter to remove at least some of the unpleasant digital "screech" from high-frequency aliasing and other effects which are characteristics of byte beats.
+
+The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat equations, although it is anticipated that more will be added in further versions. The app provides four independent byte beat generators, on channels A to D, with all run independently. The equation, speed/frequency and three equation parameter values (p0, p1 and p2) can be set and/or voltage-controlled for each generator via mappable inputs. 
 
 ***
 # Thanks, acknowledgements, and sources of inspiration
