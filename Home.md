@@ -15,11 +15,11 @@ The apps currently available in Ornaments & Crimes are:
 
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the module uses the popular Teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4), which can be programmed with just a micro-usb cable, and using the popular open-source Arduino development environment and the "teensyduino" add-on. The hardware specs, also in brief, are as follows:
 
-- 4x precision CV outputs (Channel A-D), 16-bit (DAC8565), output range: -3v / +6v, 'in-the-loop' compensated, for best DC accuracy. 
-- 4x CV inputs (CV1 - CV4), -3.5v / +6.5v, 12bit, 100k input impedance.
-- 4x digital inputs (TR1 - TR4), threshold ~ 2.5v, 100k input impedance.
-- two rotary encoders (L and R), with built-in push switches.
-- two push buttons (Up and Down).
+- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, 'in-the-loop' compensated, for best DC accuracy. 
+- 4x CV inputs, -3.5v / +6.5v, 12bit, 100k input impedance.
+- 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
+- two rotary encoders, with built-in push switches.
+- two push buttons.
 - 128x64 1.3" OLED display.
 - trigger-to-quantized-output latency < 100us
 - 16.6kHz internal timer / 120MHz CPU
@@ -88,7 +88,7 @@ In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a 
 |Up button|Transpose up: one octave|
 |Down button|Transpose down: one octave|
 
-### Scale edit:
+### Scale edit: see [here](https://github.com/timchurches/O_C/wiki#active-note-and-scale-editing) (user-scales are shared across apps).
 
 ### Screensaver display
 
