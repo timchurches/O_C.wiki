@@ -516,3 +516,4 @@ The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat
 - Extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
 - CV control of dx/dy and other parameters
 - Note grid sequencer (TBD)
+- quad free-running LFO, implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
