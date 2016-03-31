@@ -588,40 +588,16 @@ TO-DO: document byte beats using info in the following code:
 `// BitWiz equations used with permission of Jonatan Liljedahl <lijon@kymatica.com> (BitWiz author)`
 `// Equation Composer equations from Microbe Modular Equation Composer - see https://github.com/clone45/EquationComposer`
 
-    `switch (equation_index_) {`
-        `case 0:`
-          `// from http://royal-paw.com/2012/01/bytebeats-in-c-and-python-generative-symphonies-from-extremely-small-programs/`
-          `// (atmospheric, hopeful)`
-          `sample = ( ( ((t_*3) & (t_>>10)) | ((t_*p0) & (t_>>10)) | ((t_*10) & ((t_>>8)*p1) & p2) ) & 0xFF) << 8;`
-          `break;`
-        `case 1:`
-          `// equation by stephth via https://www.youtube.com/watch?v=tCRPUv8V22o at 3:38`
-          `sample = ((((t_*p0) & (t_>>4)) | ((t_*p2) & (t_>>7)) | ((t_*p1) & (t_>>10))) & 0xFF) << 8;`
-          `break;`
-        `case 2: `
-          `// This one is the second one listed at from http://xifeng.weebly.com/bytebeats.html`
-          `sample = ((( (((((t_ >> p0) | t_) | (t_ >> p0)) * p2) & ((5 * t_) | (t_ >> p2)) ) | (t_ ^ (t_ % p1)) ) & 0xFF)) << 8 ;`
-          `break;`
-       `case 3:`
-          `// Arp rotator (equation 9 from Equation Composer Ptah bank)`
-          `sample = ((t_>>(p2>>4))&(t_<<3)/(t_*p1*(t_>>11)%(3+((t_>>(16-(p0>>4)))%22))));`
-          `break ;`
-        `case 4: `
-          `//  BitWiz Transplant via Equation Composer Ptah bank `
-          `sample = (t_-((t_&p0)*p1-1668899)*((t_>>15)%15*t_))>>((t_>>12)%16)>>(p2%15);`
-          `break ;`
-        `case 5:`
-          `// Vocaliser from Equation Composer Khepri bank         `
-          `sample = ((t_%p0>>2)&p1)*(t_>>(p2>>5));`
-          `break;`
-        `case 6:`
-          `// Chewie from Equation Composer Khepri bank         `
-          `sample = (p0-(((p2+1)/t_)^p0|t_^922+p0))*(p2+1)/p0*((t_+p1)>>p1%19);`
-          `break;`
-        `default:`
-          `// Tinbot from Equation Composer Sobek bank   `
-          `sample = (t_/(40+p0)*(t_+t_|4-(p1+20)))+(t_*(p2>>5));`
-          `break;      `
+| Equation name | Source of equation |
+|---------------|--------------------|
+|  `hope`       | "atmospheric, hopeful" from http://royal-paw.com/2012/01/bytebeats-in-c-and-python-generative-symphonies-from-extremely-small-programs/ |
+|  `love`       | the equation by stephth via https://www.youtube.com/watch?v=tCRPUv8V22o at 3:38 |
+|  `life`       | the second equation listed at from http://xifeng.weebly.com/bytebeats.html |
+|  `age`        | "Arp rotator" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Ptah bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankPtah.cpp) |
+|  `clysm`      | "BitWiz Transplant" via Equation Composer Ptah bank |
+|  `monk`       | "Vocaliser" from Equation Composer Khepri bank |
+|  `nerve`      | "Chewie" from Equation Composer Khepri bank  |
+|  `trurl`      | "Tinbot" from Equation Composer Sobek bank |
 
 
 ### Tips
