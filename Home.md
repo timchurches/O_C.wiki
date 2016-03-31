@@ -22,7 +22,7 @@ For information about the O+C module **hardware**, including DIY build details, 
 - two push buttons.
 - 128x64 1.3" OLED display.
 - trigger-to-quantized-output latency < 100us
-- apps use 16.6kHz internal timer (CPU overclocked to 120MHz)
+- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz.
 - ca. 85mA (@ 12V)
 
 For some implementation notes regarding the Ornament + Crime hardware and the Ornaments & Crimes firmware, see [here](Implementation-Notes). (The poem-mascot for this module is [here](pity-this-busy-monster,-manunkind).)
@@ -61,7 +61,7 @@ The two buttons to the right of the display (the Up and Down buttons) either tra
 
 Works much the same as the original quantising ASR firmware. Except, it now incorporates some of the new/improved quantiser features, including a larger selection of (editable) preset scales as well as advanced user-scale-edit options (for details, see the [Quantermain](#quantermain) "app" below). 
 
-In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a pulse into the leftmost digital input (**TR1**), and some CV signal (LFO, ADSR, etc) into the leftmost CV input (**CV1**): on receiving a/the clock, the DAC outputs will be updated, ASR-style: the current sample (`S(0)`) will be present at output A, the previous samples shifted down the remaining outputs (`S(-1) > B, S(-2) > C, S(-3) > D`). The ASR mode features additional parameters, including a rudimentary "delay"; "hold" ("freeze" the pattern: internally, it's a ring buffer); and transposition by semitones. 
+In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a pulse into the left-most digital input (**TR1**), and some CV signal (LFO, ADSR, etc) into the leftmost CV input (**CV1**): on receiving a/the clock, the DAC outputs will be updated, ASR-style: the current sample (`S(0)`) will be present at output A, the previous samples shifted down the remaining outputs (`S(-1) > B, S(-2) > C, S(-3) > D`). The ASR mode features additional parameters, including a rudimentary "delay"; "hold" ("freeze" the pattern: internally, it's a ring buffer); and transposition by semitones. 
 
 ### Inputs and outputs
 |I/O|Function|
@@ -89,7 +89,7 @@ In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a 
 
 ### Scale edit: 
 
-see [here](https://github.com/timchurches/O_C/wiki#active-note-and-scale-editing) (user-scales are shared across apps).
+see [here](#active-note-and-scale-editing) (user-scales are shared across apps).
 
 ### Screensaver display
 
@@ -97,7 +97,7 @@ Four little boxes jump up and down, representing the pitch CV output on each of 
 
 ### Possible future enhancements: 
 
-find substitute for "notes-per-scale" parameter / CV3.
+ - find substitute for "notes-per-scale" parameter / CV3.
 
 ***
 
@@ -425,7 +425,7 @@ Try mixing the some of the outputs with a DC-coupled mixer (such as the Mutable 
 
 Low-rents is a port of the [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system) modulation generator from the "Easter egg" in the Mutable Instruments [Streams](http://mutable-instruments.net/modules/streams) module, to which [Rössler attractors](https://en.wikipedia.org/wiki/Rössler_attractor) have been added. 
 
-Two independent function generators are provided, each calculating both the Lorenz and Rössler functions simultaneously, with the rate/speed of each independently settable. Both the Lorenz and the Rössler functions output three values (_x_, _y_ & _z_), and various combinations of these can be mapped to the four output channels. The chaotic strange attractors work best as slow modulation functions.
+Two independent function generators are provided (referred to here as Generator 1 and Generator 2), with each generator calculating *both* the Lorenz and Rössler functions simultaneously, using the same phase accumulator, but with the rate/speed of each generator independently settable. Both the Lorenz and the Rössler functions output three values (_x_, _y_ & _z_), and various combinations of these can be mapped to the four output channels. The chaotic strange attractors work best as slow modulation functions.
 
 |IO|Function|
 |---|---|
@@ -547,9 +547,23 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Viznutcracker, sweet!
 
-This is a experimental implementation of several byte beats signal generators. "Byte beats" are equations, expressed usually as a single line of programme code, typically involving various bit-level operators, which when evaluated with an incrementing phase value at audio rates produces all manner of digital noise, some of which sounds musical, or at least, interesting. The output, if used as an audio signal, usually needs to be fairly heavily filtered through a low-pass filter to remove at least some of the unpleasant digital "screech" from high-frequency aliasing and other effects which are characteristics of byte beats.
+This is a experimental implementation of several byte beats signal generators. "Byte beats" are equations, expressed usually as a single line of programme code, typically involving various bit-level operators, which when evaluated with an incrementing phase value at audio rates produce all manner of harsh digital noises, some of which sound musical, or at least, interesting. The output, if used as an audio signal, usually needs to be fairly heavily filtered through a low-pass filter to remove at least some of the unpleasant digital "screech" due to  high-frequency aliasing and other effects which are characteristics of byte beats. This digital aliasing is a fundamental characteristic of the way byte beats work, and isn't due to any hardware limitations of the O+C module.
 
-The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat equations, although it is anticipated that more will be added in further versions. The app provides four independent byte beat generators, on channels A to D, with all run independently. The equation, speed/frequency and three equation parameter values (p0, p1 and p2) can be set and/or voltage-controlled for each generator via mappable inputs. 
+The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat equations, although it is anticipated that more will be added in further versions. The app provides four independent byte beat generators, on channels A to D, which all run independently. The equation, speed/frequency and three equation parameter values (p0, p1 and p2) can be set via the menus and/or voltage-controlled for each generator via mappable CV inputs.
+
+Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!_ apps permits the byte beat generators to be run at very slow rates, and because the O+C module outputs are DC-coupled, they can therefore be used as sources of stepped control voltages. For example, the outputs can be fed into a quantiser (such as another O+C module) to create potentially interesting pitch sequences (possibly even melodies...). Furthermore, the app allows each byte beat equation to be incremented by an external clock/trigger input, so that these stepped voltages can be generated in synchrony with other external processes.
+
+
+### Tips
+
+  - as noted above, use the byte beat generators at very slow rates to generate DC control voltages. Feed these to a quantiser to produced pitch sequences, or pass them through a portamento or slew-limiting module to create interesting smooth modulation signals.
+ 
+  - process the byte beats outputs running at audio rates through a low-pass or shelf filter to remove some of the high-pitched screech
+  
+  - process the output through band-pass filters (such as the Mutable Instruments Shelves filter), or other complex filtering arrangements subject to slow modulation (by another O+C module, perhaps)
+  
+  - process the output through a VCA and/or filter with a percussive envelope to produce interesting, well, percussive sounds. Use the same trigger or gate signal used to fire the envelopes also reset the phase on the byte beat generator. Use slow modulation to slowly vary the frequency/rate, and/or to "scrub" loop start and end points in order to vary the nature of the percussive sound.
+
 
 ***
 # Thanks, acknowledgements, and sources of inspiration
