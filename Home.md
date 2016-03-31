@@ -98,6 +98,7 @@ Four little boxes jump up and down, representing the pitch CV output on each of 
 ### Possible future enhancements: 
 
  - find substitute for "notes-per-scale" parameter / CV3.
+ - the current ability to loop through the ring buffer of pitches encountered is half way to providing a more general "CV recorder" function - thus, either extend this app, or provide a seperate app, which can act as a general-purpose CV recorder, similar to the Shakmat Modular [Bishop's Miscellany](http://www.shakmatmodular.com/products.html) module, either with CV and gate recording on two channels, or just clocked CV recording on 4 channels.
 
 ***
 
@@ -176,6 +177,8 @@ Try using a rhythm generator, such as the Mutable Instruments [Grids](http://mut
  - Provide an option which outputs the sum, or other linear combinations, of the pitch CVs for the current triad, on output A, instead of the pitch CV for the root note. No idea if that would be musically useful or not, but it can't hurt to try.
 
  - Work out to what use the CV2 and CV3 inputs might be put.
+
+ - portamento for chord transitions, which may or may not be useful for chords (it is not traditional)
 
 ***
 
@@ -359,6 +362,9 @@ You can disable quantisation on each channel by setting the scale to `Off`. When
 
 Disabling quantisation when using a Turing Machine or Logistic map as a source allows the output for that channel to act as a semi-random modulation source.
 
+### Possible future enhancements 
+ - portamento! Possibly with settable speeds in either direction, and a choice of curves and easing (spring physics portamento, perhaps?)
+
 ***
 
 ## Quadraturia
@@ -415,7 +421,7 @@ Try mixing the some of the outputs with a DC-coupled mixer (such as the Mutable 
 
 ### Possible future enhancements 
 
- - provide a cumulative internal channel mixing function, similar to the QUAD mode for the alternative firmware for the [XAOC Batumi](http://xaocdevices.com/main/batumi/) module. Possibly provide voltage control over the mixing levels for each channel.
+ - provide a cumulative internal channel mixing function, similar to the QUAD mode for the alternative firmware for the [XAOC Batumi](http://xaocdevices.com/main/batumi/) module. Possibly provide mappable voltage control over the mixing levels for each channel.
  
  - add a tap tempo facility, using the tap tempo synchronisation algorithm from the Mutable Instruments Peaks module.
 
@@ -563,16 +569,16 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |`Parameter 1`| ditto for the second adjustable parameter in the equation|
 |`Parameter 2`| ditto for the third adjustable parameter in the equation|
 |`Loop mode`| Enables loop mode, in which the phase accumulator is constrained to loop between specific start and end values, instead of between 0 and 4,294,967,296.|
-|`Loop begin ++`| |
-|`Loop begin`| |
-|`Loop end ++`| |
-|`Loop end`| |
-|`Trigger input`| |
-|`Step mode`| |
-|`CV1 ->`| "off", "equ", "spd", "p0", "p1", "p2", "beg+", "beg", "end+", "end"|
-|`CV2 ->`| |
-|`CV3 ->`| |
-|`CV4 ->`| |
+|`Loop begin ++`| Coarse loop begin point, range 0-255, value multiplied by 256. |
+|`Loop begin`| Fine loop begin point, range 0 - 255.|
+|`Loop end ++`| Coarse loop end point, range 0-255, value multiplied by 256.  |
+|`Loop end`| Fine loop end point, range 0 - 255. |
+|`Trigger input`| Specified which of the 4 trigger inputs (TR1 to TR4) is used for the trigger input for `Step mode`|
+|`Step mode`| When set to on, the phase accumulator is incremented when a trigger or clock pulse is received on the digital (trigger) input specified by the `Trigger input` setting.|
+|`CV1 ->`| specifies which parameter CV1 is mapped to for this channel. Choices are `off`, `emu`, `spd`, `p0`, `p1`, `p2`, `beg++`, `beg`, `end++`, `end`. |
+|`CV2 ->`| ditto for CV2|
+|`CV3 ->`| ditto for CV3|
+|`CV4 ->`| ditto for CV4|
 
 | Equation name | Source of equation |
 |---------------|--------------------|
@@ -585,6 +591,9 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |  `nerve`      | "Chewie" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Khepri bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankKhepri.cpp)  |
 |  `trurl`      | "Tinbot" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Sobek bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankSobek.cpp) |
 
+## Screensaver display
+
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
 
 ### Tips
 
@@ -596,6 +605,10 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
   
   - process the output through a VCA and/or filter with a percussive envelope to produce interesting, well, percussive sounds. Use the same trigger or gate signal used to fire the envelopes also reset the phase on the byte beat generator. Use slow modulation to slowly vary the frequency/rate, and/or to "scrub" loop start and end points in order to vary the nature of the percussive sound.
 
+### Possible future enhancements 
+ - add more byte beat equations
+ - investigate whether smoothing of the byte beat value stream is useful when they are used a modulation sources
+ - investigate whether digital filtering of the byte beat audio stream is feasible, or useful
 
 ***
 # Thanks, acknowledgements, and sources of inspiration
