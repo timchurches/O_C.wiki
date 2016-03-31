@@ -553,40 +553,26 @@ The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat
 
 Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!_ apps permits the byte beat generators to be run at very slow rates, and because the O+C module outputs are DC-coupled, they can therefore be used as sources of stepped control voltages. For example, the outputs can be fed into a quantiser (such as another O+C module) to create potentially interesting pitch sequences (possibly even melodies...). Furthermore, the app allows each byte beat equation to be incremented by an external clock/trigger input, so that these stepped voltages can be generated in synchrony with other external processes.
 
-TO-DO: document byte beats using info in the following code:
+### Available settings (per-channel)
 
-`const char* const bytebeat_cv_mapping_names[BYTEBEAT_CV_MAPPING_LAST] = {`
-  `"off", "equ", "spd", "p0", "p1", "p2", "beg+", "beg", "end+", "end"  `
-`};`
-
-`const char* const bytebeat_equation_names[] = {`
-  `"hope", "love", "life", "age", "clysm", "monk", "nerve", "trurl"  `
-`};`
-
-`SETTINGS_DECLARE(ByteBeat, BYTEBEAT_SETTING_LAST) {`
-  `{ 0, 0, 7, "Equation", bytebeat_equation_names, settings::STORAGE_TYPE_U8 },`
-  `{ 255, 0, 255, "Speed", NULL, settings::STORAGE_TYPE_U8 },`
-  `{ 126, 0, 255, "Parameter 0", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 126, 0, 255, "Parameter 1", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 127, 0, 255, "Parameter 2", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 0, 0, 1, "Loop mode", OC::Strings::no_yes, settings::STORAGE_TYPE_U4 },`
-  `{ 0, 0, 255, "Loop begin ++", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 0, 0, 255, "Loop begin", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 1, 0, 255, "Loop end ++", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ 255, 0, 255, "Loop end", NULL, settings::STORAGE_TYPE_U8 }, `
-  `{ OC::DIGITAL_INPUT_1, OC::DIGITAL_INPUT_1, OC::DIGITAL_INPUT_4, "Trigger input", OC::Strings::trigger_input_names, settings::STORAGE_TYPE_U4 },`
-  `{ 0, 0, 1, "Step mode", OC::Strings::no_yes, settings::STORAGE_TYPE_U4 },`
-  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV1 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
-  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV2 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
-  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV3 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
-  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV4 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
-`};`
-
-`// Author: Tim Churches (tim.churches@gmail.com)`
-`// Loosely based on Peaks unbuffered processor code by: Olivier Gillet (Mutable Instruments)`
-`// Byte beat equations: as indicated in the body of the code below.`
-`// BitWiz equations used with permission of Jonatan Liljedahl <lijon@kymatica.com> (BitWiz author)`
-`// Equation Composer equations from Microbe Modular Equation Composer - see https://github.com/clone45/EquationComposer`
+|Setting | Meaning |
+| --- | --- |
+|`Equation` | Byte beat equation (see table below)|
+|`Speed` | 0 to 255. 255 equates to a 16.6 kHz sample rate (i.e. the phase accumulator advances 16,666 times per second). There is a rough quadratic scalling of lower rates, eaning that 0 is quite slow.|
+|`Parameter 0`| The first adjustable parameter in the chosen equation. Range 0 to 255, but some parameter settings in some equations do not produce any output, or do not produce output for all values of the phase accumulator (be patient!)|
+|`Parameter 1`| ditto for the second adjustable parameter in the equation|
+|`Parameter 2`| ditto for the third adjustable parameter in the equation|
+|`Loop mode`| Enables loop mode, in which the phase accumulator is constrained to loop between specific start and end values, instead of between 0 and 4,294,967,296.|
+|`Loop begin ++`| |
+|`Loop begin`| |
+|`Loop end ++`| |
+|`Loop end`| |
+|`Trigger input`| |
+|`Step mode`| |
+|`CV1 ->`| "off", "equ", "spd", "p0", "p1", "p2", "beg+", "beg", "end+", "end"|
+|`CV2 ->`| |
+|`CV3 ->`| |
+|`CV4 ->`| |
 
 | Equation name | Source of equation |
 |---------------|--------------------|
@@ -594,10 +580,10 @@ TO-DO: document byte beats using info in the following code:
 |  `love`       | the equation by stephth via https://www.youtube.com/watch?v=tCRPUv8V22o at 3:38 |
 |  `life`       | the second equation listed at from http://xifeng.weebly.com/bytebeats.html |
 |  `age`        | "Arp rotator" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Ptah bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankPtah.cpp) |
-|  `clysm`      | "BitWiz Transplant" via Equation Composer Ptah bank |
-|  `monk`       | "Vocaliser" from Equation Composer Khepri bank |
-|  `nerve`      | "Chewie" from Equation Composer Khepri bank  |
-|  `trurl`      | "Tinbot" from Equation Composer Sobek bank |
+|  `clysm`      | "BitWiz Transplant" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Ptah bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankPtah.cpp) |
+|  `monk`       | "Vocaliser" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Khepri bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankKhepri.cpp)|
+|  `nerve`      | "Chewie" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Khepri bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankKhepri.cpp)  |
+|  `trurl`      | "Tinbot" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Sobek bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankSobek.cpp) |
 
 
 ### Tips
