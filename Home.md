@@ -553,6 +553,76 @@ The _Viznutcracker, sweet!_ app current provides access to 8 different byte beat
 
 Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!_ apps permits the byte beat generators to be run at very slow rates, and because the O+C module outputs are DC-coupled, they can therefore be used as sources of stepped control voltages. For example, the outputs can be fed into a quantiser (such as another O+C module) to create potentially interesting pitch sequences (possibly even melodies...). Furthermore, the app allows each byte beat equation to be incremented by an external clock/trigger input, so that these stepped voltages can be generated in synchrony with other external processes.
 
+TO-DO: document byte beats using info in the following code:
+
+`const char* const bytebeat_cv_mapping_names[BYTEBEAT_CV_MAPPING_LAST] = {`
+  `"off", "equ", "spd", "p0", "p1", "p2", "beg+", "beg", "end+", "end"  `
+`};`
+
+`const char* const bytebeat_equation_names[] = {`
+  `"hope", "love", "life", "age", "clysm", "monk", "nerve", "trurl"  `
+`};`
+
+`SETTINGS_DECLARE(ByteBeat, BYTEBEAT_SETTING_LAST) {`
+  `{ 0, 0, 7, "Equation", bytebeat_equation_names, settings::STORAGE_TYPE_U8 },`
+  `{ 255, 0, 255, "Speed", NULL, settings::STORAGE_TYPE_U8 },`
+  `{ 126, 0, 255, "Parameter 0", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 126, 0, 255, "Parameter 1", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 127, 0, 255, "Parameter 2", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 0, 0, 1, "Loop mode", OC::Strings::no_yes, settings::STORAGE_TYPE_U4 },`
+  `{ 0, 0, 255, "Loop begin ++", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 0, 0, 255, "Loop begin", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 1, 0, 255, "Loop end ++", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ 255, 0, 255, "Loop end", NULL, settings::STORAGE_TYPE_U8 }, `
+  `{ OC::DIGITAL_INPUT_1, OC::DIGITAL_INPUT_1, OC::DIGITAL_INPUT_4, "Trigger input", OC::Strings::trigger_input_names, settings::STORAGE_TYPE_U4 },`
+  `{ 0, 0, 1, "Step mode", OC::Strings::no_yes, settings::STORAGE_TYPE_U4 },`
+  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV1 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
+  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV2 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
+  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV3 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
+  `{ BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_NONE, BYTEBEAT_CV_MAPPING_LAST - 1, "CV4 -> ", bytebeat_cv_mapping_names, settings::STORAGE_TYPE_U4 },`
+`};`
+
+`// Author: Tim Churches (tim.churches@gmail.com)`
+`// Loosely based on Peaks unbuffered processor code by: Olivier Gillet (Mutable Instruments)`
+`// Byte beat equations: as indicated in the body of the code below.`
+`// BitWiz equations used with permission of Jonatan Liljedahl <lijon@kymatica.com> (BitWiz author)`
+`// Equation Composer equations from Microbe Modular Equation Composer - see https://github.com/clone45/EquationComposer`
+
+    `switch (equation_index_) {`
+        `case 0:`
+          `// from http://royal-paw.com/2012/01/bytebeats-in-c-and-python-generative-symphonies-from-extremely-small-programs/`
+          `// (atmospheric, hopeful)`
+          `sample = ( ( ((t_*3) & (t_>>10)) | ((t_*p0) & (t_>>10)) | ((t_*10) & ((t_>>8)*p1) & p2) ) & 0xFF) << 8;`
+          `break;`
+        `case 1:`
+          `// equation by stephth via https://www.youtube.com/watch?v=tCRPUv8V22o at 3:38`
+          `sample = ((((t_*p0) & (t_>>4)) | ((t_*p2) & (t_>>7)) | ((t_*p1) & (t_>>10))) & 0xFF) << 8;`
+          `break;`
+        `case 2: `
+          `// This one is the second one listed at from http://xifeng.weebly.com/bytebeats.html`
+          `sample = ((( (((((t_ >> p0) | t_) | (t_ >> p0)) * p2) & ((5 * t_) | (t_ >> p2)) ) | (t_ ^ (t_ % p1)) ) & 0xFF)) << 8 ;`
+          `break;`
+       `case 3:`
+          `// Arp rotator (equation 9 from Equation Composer Ptah bank)`
+          `sample = ((t_>>(p2>>4))&(t_<<3)/(t_*p1*(t_>>11)%(3+((t_>>(16-(p0>>4)))%22))));`
+          `break ;`
+        `case 4: `
+          `//  BitWiz Transplant via Equation Composer Ptah bank `
+          `sample = (t_-((t_&p0)*p1-1668899)*((t_>>15)%15*t_))>>((t_>>12)%16)>>(p2%15);`
+          `break ;`
+        `case 5:`
+          `// Vocaliser from Equation Composer Khepri bank         `
+          `sample = ((t_%p0>>2)&p1)*(t_>>(p2>>5));`
+          `break;`
+        `case 6:`
+          `// Chewie from Equation Composer Khepri bank         `
+          `sample = (p0-(((p2+1)/t_)^p0|t_^922+p0))*(p2+1)/p0*((t_+p1)>>p1%19);`
+          `break;`
+        `default:`
+          `// Tinbot from Equation Composer Sobek bank   `
+          `sample = (t_/(40+p0)*(t_+t_|4-(p1+20)))+(t_*(p2>>5));`
+          `break;      `
+
 
 ### Tips
 
