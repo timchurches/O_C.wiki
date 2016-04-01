@@ -10,7 +10,7 @@ Ornaments & Crimes (considerably) extends the original firmware for the Ornament
 - [_Low-rents_](#low-rents) is a dual Lorenz and Rössler (strange attractor) modulation generator
 - [_Piqued_](#piqued) is a quad voltage-controlled envelope generator
 - [_Dialectic Ping Pong_](#dialectic-ping-pong) is a quad bouncing ball envelope generator
-- [_Viznutcracker, sweet!_](#bytebeats) is a quad "byte beat" equation generator
+- [_Viznutcracker, sweet!_](#viznutcracker-sweet) is a quad "byte beat" equation generator
 
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
@@ -508,13 +508,59 @@ If you have an oscilloscope capable of displaying X/Y (vectorscope) signals, try
 
 ## Piqued
 
-A port of the envelop generator functions from Mutable Instruments Peaks.
+_Piqued_ is a a port of the envelope generator functions from Mutable Instruments Peaks. Piqued provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope parameters for each envelope. Triggers for each of the four envelopes can be mapped to any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
+
+### Controls
+
+_piqued_ presents quite a rich UI (user interface), which is harder to describe in words than it is to use. The following explanations should make sense as soon as you see the UI in action. Once seen, the interface becomes quite intuitive, we hope.
+
+|Control|Function|
+|---|---|
+|Left encoder (turn)| In menu settings mode, elect the type of envelope. In envelope visualisation mode, select channel A to D to edit (all channels always active)|
+|Left encoder (press)| Toggle between menu settings and envelope visualisation and segment speed (time) settings. |
+|Right encoder (turn)| Navigation mode: move up and down through the menu items (when in menu setting mode), or move back and forth between envelope segments (envelope visualisation/segment time setting mode). Edit mode: increase or decrease the value being edited (segment times when in envelope visualisation mode).|
+|Right encoder (press)| Toggle between menu navigation (selection)/envelope segment selection mode and value editing mode|
+|Right encoder (long press)|App selection menu|
+|Up button|Increase time for currently selected envelope segment by 32 (when in envelope visualisation mode only)|
+|Down button|Increase time for currently selected envelope segment by 32 (when in envelope visualisation mode only)|
+
+### Available settings (per-channel)
+
+|Setting | Meaning |
+|---|---|
+|(envelope type)| the type of envelope (segment nomenclature is standard: A=attack, D=decay, S=sustain (level) and R=release). Available envelope types are described in the table below.|
+|`Trigger input`| |
+|`CV1 ->` | |
+|`CV2 ->` | |
+|`CV3 ->` | |
+|`CV4 ->` | |
+|`Hard reset`| If set to on, the envelope will instantly restart at zero on the next received trigger/gate, rather than starting from the amplitude that it is at at the time that the trigger/gate signal is received. |
+|`Attack shape`| |
+|`Decay shape`| |
+| `Release shape` | |
+
+|Envelope type | Description |
+|--------------|-------------|
+| `AD`         | Attack-Decay: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak, regardless of whether the gate or trigger signal is still high. |
+| `ADSR`       |Attack-Decay-Sustain-Release |
+
+| Segment shape  | Description |
+|----------------|-------------|
+
+
+### Inputs and outputs
+
+Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for channels A to D appear on outputs A to D respectively.
+
+## Screensaver display
+
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
 
 ***
 
 ## Dialectic Ping Pong
 
-A port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the Dead Man's Catch alternative firmware installed). 
+_Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the Dead Man's Catch alternative firmware installed). These generators implement a simple but effective simulation of the physics of a ball that is thrown into the air with a certain velocity, from a certain height, and which then returns to Earth under the influence of (configurable) gravity, and then bounces (with a settable "bounce loss" simulating how hard the ball is pumped up, if it is a basketball), before being pulled back to Earth and bouncing again, and so on.
 
 ### Controls
 |Control|Function|
