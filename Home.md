@@ -556,6 +556,12 @@ Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for 
 
 The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
 
+### Possible future enhancements 
+
+ - add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel, possibly CVable
+
+ - add more envelope types with more segments (The Peaks envelope model allows for an arbitrary number of segments per envelope).
+
 ***
 
 ## Dialectic Ping Pong
