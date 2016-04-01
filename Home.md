@@ -535,10 +535,10 @@ _piqued_ presents quite a rich UI (user interface), which is harder to describe 
 |`CV3 ->` | same as `CV1 ->`, but for the CV3 input |
 |`CV4 ->` | same as `CV1 ->`, but for the CV4 input |
 |`Hard reset`| If set to on, the envelope will instantly restart at zero on the next received trigger/gate, rather than starting from the amplitude that it is at at the time that the trigger/gate signal is received. |
+| `Gate high` | when set to 'yes', forces the trigger/gate to high. This is useful when using the looping envelope types, which then just loop continuously, regardless of what is happen on their trigger/gate input, and thus they act as LFOs. |  
 |`Attack shape`| sets the shape of the attack segment for the currently displayed envelope. Available shapes are listed in the table below.|
 |`Decay shape`|sets the shape of the decay segment for the currently displayed envelope. Available shapes are listed in the table below. |
 | `Release shape` |sets the shape of the release segment for the currently displayed envelope. Available shapes are listed in the table below. |
-| `Gate high` | when set to 'yes', forces the trigger/gate to high. This is useful when using the looping envelope types, which then just loop continuously, regardless of what is happen on their trigger/gate input, and thus they act as LFOs. |  
 
 
 |Envelope type | Description |
