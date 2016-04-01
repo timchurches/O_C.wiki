@@ -508,49 +508,68 @@ If you have an oscilloscope capable of displaying X/Y (vectorscope) signals, try
 
 ## Piqued
 
-_Piqued_ is a a port of the envelope generator functions from Mutable Instruments Peaks. Piqued provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope parameters for each envelope. Triggers for each of the four envelopes can be mapped to any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
+_Piqued_ is a a port of the envelope generator function from Mutable Instruments Peaks. Piqued provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope duration parameters for each segment of each envelope. Triggers for each of the four envelopes can also be mapped from any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
 
 ### Controls
 
-_piqued_ presents quite a rich UI (user interface), which is harder to describe in words than it is to use. The following explanations should make sense as soon as you see the UI in action. Once seen, the interface becomes quite intuitive, we hope.
+_piqued_ presents quite a rich UI (user interface), which is harder to describe in words than it is to use. The following explanations should make sense as soon as you see the UI in action. Once seen, the interface becomes quite intuitive, we think.
 
 |Control|Function|
 |---|---|
 |Left encoder (turn)| In menu settings mode, elect the type of envelope. In envelope visualisation mode, select channel A to D to edit (all channels always active)|
-|Left encoder (press)| Toggle between menu settings and envelope visualisation and segment speed (time) settings. |
-|Right encoder (turn)| Navigation mode: move up and down through the menu items (when in menu setting mode), or move back and forth between envelope segments (envelope visualisation/segment time setting mode). Edit mode: increase or decrease the value being edited (segment times when in envelope visualisation mode).|
+|Left encoder (press)| Toggle between menu settings and envelope visualisation and segment duration settings. |
+|Right encoder (turn)| Navigation mode: move up and down through the menu items (when in menu setting mode), or move back and forth between envelope segments (envelope visualisation/segment duration setting mode). Edit mode: increase or decrease the value being edited (segment durations when in envelope visualisation mode).|
 |Right encoder (press)| Toggle between menu navigation (selection)/envelope segment selection mode and value editing mode|
 |Right encoder (long press)|App selection menu|
-|Up button|Increase time for currently selected envelope segment by 32 (when in envelope visualisation mode only)|
-|Down button|Increase time for currently selected envelope segment by 32 (when in envelope visualisation mode only)|
+|Up button|Increase duration for currently selected envelope segment for currently displayed envelope generator (A to D) by 32 (when in envelope visualisation mode only)|
+|Down button|Decrease duration for currently selected envelope segment for currently displayed envelope generator (A to D) by 32 (when in envelope visualisation mode only)|
 
 ### Available settings (per-channel)
 
 |Setting | Meaning |
 |---|---|
 |(envelope type)| the type of envelope (segment nomenclature is standard: A=attack, D=decay, S=sustain (level) and R=release). Available envelope types are described in the table below.|
-|`Trigger input`| |
-|`CV1 ->` | |
-|`CV2 ->` | |
-|`CV3 ->` | |
-|`CV4 ->` | |
+|`Trigger input`| specifies which trigger/gate input, TR1 to TR4, is used to trigger or gate the envelope on the channel currently displayed. |
+|`CV1 ->` | sets the mapping from the CV1 input. The value on CV1 can be ignored (`None`) or sent to control the duration of one of: Att(ack), Dec(ay), Sus(tain) (level, not duration) and Rel(ease). The values are added to whatever is set for these duration/level parameters via the menu settings. |
+|`CV2 ->` | same as `CV1 ->`, but for the CV2 input |
+|`CV3 ->` | same as `CV1 ->`, but for the CV3 input |
+|`CV4 ->` | same as `CV1 ->`, but for the CV4 input |
 |`Hard reset`| If set to on, the envelope will instantly restart at zero on the next received trigger/gate, rather than starting from the amplitude that it is at at the time that the trigger/gate signal is received. |
-|`Attack shape`| |
-|`Decay shape`| |
-| `Release shape` | |
+|`Attack shape`| sets the shape of the attack segment for the currently displayed envelope. Available shapes are listed in the table below.|
+|`Decay shape`|sets the shape of the decay segment for the currently displayed envelope. Available shapes are listed in the table below. |
+| `Release shape` |sets the shape of the release segment for the currently displayed envelope. Available shapes are listed in the table below. |
+| `Gate high` | when set to 'yes', forces the trigger/gate to high. This is useful when using the looping envelope types, which then just loop continuously, regardless of what is happen on their trigger/gate input, and thus they act as LFOs. |  
+
 
 |Envelope type | Description |
 |--------------|-------------|
 | `AD`         | Attack-Decay: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak, regardless of whether the gate or trigger signal is still high. |
-| `ADSR`       |Attack-Decay-Sustain-Release |
+| `ADSR`       |Attack-Decay-Sustain-Release: just like every other ADSR envelope |
+| `ADR` | Attack-Decay-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak. The sustain level is an inflection pint for the decay - when the decay reaches the sustain level, the release segment immediately commences, regardless of whether the gate or trigger signal is still high.|
+| `ASR' | Attack-Sustain-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the envelope stays at maximum level for as long as the gate input for it remains high (sustain), and then commences the release segment as soon as the gate signal goes low. |
+| `ADSAR` | is like an ADSR envelope, except that the attack segment re-triggers as soon as the sustain segment is finished, before proceeding to the release segment. |
+| `ADAR` | is like the ADR envelope, except that the attack segment re-triggers as soon as the decay segment has finished, before going into the release segment.|
+| 'AD loop' | is like the AD envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
+| `ADR loop` |  is like the ADR envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
+| `ADAR loop` |  is like the ADAR envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
 
 | Segment shape  | Description |
 |----------------|-------------|
+| `Lin`          | Linear (a straight line, equation _x_ = _t_ where _t_ is time) |
+| `Exp` | Exponential (equation _x_ = 1 - _e_<sup>-4_t_</sup>) |
+| `Quart` | Quartic (equation _x_ = _t_<sup>3.32</sup>) |
+| `Sine` | half a sine wave (equation _x_ = sin(8 * pi * _t_) )|
+| `Ledge` | almost a square wave, but with rounded corners, when used for attack, gives an immediate (punchy) rise, then a plateau. When used for decay or release, it has a plateau before falling. |
+| `Cliff` | similar to `Ledge`, but when used for attack, has a delay before rising, when used for decay or release, it falls immediately.|
+| `BgDip` | Big dipper - has one large bump on the way up or down. |
+| `MeDip` | Medium dipper - has a medium sized dip on the way up or down. |
+| `LtDip` | Little dipper - has a little dip (more a ledge) on the way up or down. |
+| `Wiggl` | Wiggles - lots of wiggles on the way up or down. |
 
 
 ### Inputs and outputs
 
-Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for channels A to D appear on outputs A to D respectively.
+Trigger input and CV1 to CV4 are mappable per-channel via the menu, as described above. Outputs for envelopes A to D appear on outputs A to D respectively.
 
 ## Screensaver display
 
@@ -560,7 +579,9 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
  - add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel, possibly CVable
 
- - add more envelope types with more segments (The Peaks envelope model allows for an arbitrary number of segments per envelope).
+ - add more envelope types with more segments (the Peaks envelope model is quite general allows for an arbitrary number of segments per envelope).
+
+ - add more envelope segment shapes
 
 ***
 
