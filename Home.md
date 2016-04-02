@@ -586,6 +586,8 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
  - add more envelope segment shapes
 
+ - add some of the features from the ADDAC505 Mille Plateaux module, in particular: sustain time (i.e. internal gate duration!), and start and end amplitudes for each segment
+
 ***
 
 ## Dialectic Ping Pong
