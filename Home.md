@@ -27,7 +27,7 @@ For information about the O+C module **hardware**, including DIY build details, 
 
 ### Appendices
  - [credits, thanks, acknowledgements, and sources of inspiration](#credits-thanks-acknowledgements-and-sources-of-inspiration)
- - [Known issues and things to be checked and improved](#known-issues-and-things-to-be-checked-or-improved)
+ - [known issues and things to be checked and improved](#known-issues-and-things-to-be-checked-or-improved)
  - [implementation notes](Implementation-Notes) regarding the Ornament + Crime module hardware and the Ornaments & Crimes firmware
  - the [poem-mascot](https://web.cs.dal.ca/~johnston/poetry/pitmonster.html) for this module and its firmware
 
@@ -321,7 +321,7 @@ When used as a voltage quantiser, for each of the four independent channels, the
 
 When the `CV source` is set to `Turing` or `Lgstc`, instead of reading a voltage on one of the CV inputs (CV1 to CV4), an internally generated value is used instead (for that channel - you can use Turing or Logistic internal sources on some channels and external CV sources on others).
 
-The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found in the [_Credits, thanks, acknowledgements, and sources of inspiration_](#credits,-thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document.
+The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found in the [_Credits, thanks, acknowledgements, and sources of inspiration_](#credits-thanks-acknowledgements-and-sources-of-inspiration) section at the end of this document.
 
 If a Turing Machine has been selected as as the `CV Source`, then the following additional settings are made available:
 
@@ -335,7 +335,7 @@ If a Logistic Map has been selected as as the `CV Source`, then the following ad
 
 |Setting | Meaning |
 |---|---|
-| `Logistic r` | The r coefficient for the [logistic mapping equation](https://en.wikipedia.org/wiki/Logistic_map) |
+| `Logistic r` | The r coefficient for the [logistic map equation](https://en.wikipedia.org/wiki/Logistic_map) |
 | `Logistic range` |  The range or span of notes available to the Logistic Map from which to select a note|
 | `Logistic seed` | The seed value to initialise the logistic map (has very little effect, but different values result in different sequences) |
 
@@ -590,7 +590,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Dialectic Ping Pong
 
-_Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the Dead Man's Catch alternative firmware installed). These generators implement a simple but effective simulation of the physics of a ball that is thrown into the air with a certain velocity, from a certain height, and which then returns to Earth under the influence of (configurable) gravity, and then bounces (with a settable "bounce loss" simulating how hard the ball is pumped up, if it is a basketball), before being pulled back to Earth and bouncing again, and so on.
+_Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the [Dead Man's Catch](https://github.com/timchurches/Mutated-Mutables/releases) alternative firmware installed). These generators implement a simple but effective simulation of the physics of a ball that is thrown into the air with a certain velocity, from a certain height, and which then returns to Earth under the influence of (configurable) gravity, and then bounces (with a settable "bounce loss" simulating how hard the ball is pumped up, if it is a basketball), before being pulled back to Earth and bouncing again, and so on.
 
 ### Controls
 |Control|Function|
@@ -677,7 +677,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
  
   - process the byte beats outputs running at audio rates through a low-pass or shelf filter to remove some of the high-pitched screech
   
-  - process the output through band-pass filters (such as the Mutable Instruments Shelves filter), or other complex filtering arrangements subject to slow modulation (by another O+C module, perhaps)
+  - process the output through band-pass filters (such as the [Mutable Instruments Shelves](http://mutable-instruments.net/modules/shelves) filter), or other complex filtering arrangements subject to slow modulation (by another O+C module, perhaps)
   
   - process the output through a VCA and/or filter with a percussive envelope to produce interesting, well, percussive sounds. Use the same trigger or gate signal used to fire the envelopes also reset the phase on the byte beat generator. Use slow modulation to slowly vary the frequency/rate, and/or to "scrub" loop start and end points in order to vary the nature of the percussive sound.
 
@@ -693,7 +693,11 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ### Hardware
 
-- Max Stadler (aka mxmxmx): all hardware and circuit design, PCB layout, hardware debugging, build and calibration instructions and procedures
+- Max Stadler (aka mxmxmx): 
+  - all hardware and circuit design
+  - PCB layout
+  - hardware debugging
+  - build and calibration instructions and procedures
 
 ### Firmware
 - Max Stadler: 
@@ -735,10 +739,10 @@ The screen is divided into quadrants, each showing a rolling display of the outp
  - Paul Stoffregen for creating the open-source [Teensy platform](https://www.pjrc.com/teensy/teensy31.html) and associated firmware libraries used by the O+C module
  - Bret Truchan for permission to use byte beats equations which he collected, devised  and curated for the excellent Microbe Modular [Equation Composer](http://microbemodular.com/products/equation-composer/overview) module, which is highly recommended for anyone interested in byte beats
  - Jonaton Liljedahl for permission to re-use byte Beat equations included with the iOS [BitWiz app](http://kymatica.com/Software/BitWiz)
-- Stephen from Noise Engineering for helpful notes and info about the neo-Riemannian transformation implementation in his [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module, which is highly recommended for anyone interested in tonnetz harmonies.
+ - Stephen from Noise Engineering for helpful notes and info about the neo-Riemannian transformation implementation in his [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module, which is highly recommended for anyone interested in tonnetz harmonies.
  
 ## Acknowledgements and sources of inspiration
- - the Noise Engineering [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module for introducing us to neo-Riemannian transformations and harmonic tonnetz music theory
+ - the Noise Engineering [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module for introducing us to [neo-Riemannian transformations](https://en.wikipedia.org/wiki/Neo-Riemannian_theory) and harmonic tonnetz music theory
  - Frank Daniels (aka fcd72) for many of the [ideas behind the vector sequencer](https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/) used in the _Automatonnetz_ app
  - the alternative open-source firmware written by Matthias Puech (aka mqtthiqs) for the excellent and highly-desirable [XAOC Batumi](http://xaocdevices.com/main/batumi/) module for introducing us to the use of [May-Verhulst logistic maps](https://en.wikipedia.org/wiki/Logistic_map) as a semi-random value source. The frequency division capabilities in the _Quadraturia_ app and the waveform mixing capability that may be added to it were also inspired by the XAOC Batumi module
  - Hal Chamberlin (author of the excellent book “Musical Applications of Microprocessors”), Grant Richter (designer of the [Wiard NoiseRing](http://mamonu.weebly.com/wiard-noisering.html) module) and Tom Whitwell (designer of the popular [Music Thing Turing Machine](http://musicthing.co.uk/modular/?page_id=21) module) for the LFSR/Turing Machine idea - see [this reading list](http://musicthing.co.uk/modular/wp-content/uploads/2012/05/Random-Reading-List.pdf) assembled by Tom Whitwell for an introduction to the musical uses of LFSRs.
