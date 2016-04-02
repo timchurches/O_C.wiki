@@ -25,7 +25,10 @@ For information about the O+C module **hardware**, including DIY build details, 
 - apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz.
 - ca. 85mA (@ 12V)
 
-For some implementation notes regarding the Ornament + Crime hardware and the Ornaments & Crimes firmware, see [here](Implementation-Notes). (The poem-mascot for this module is [here](pity-this-busy-monster,-manunkind).)
+### Appendices
+ - [credits, thanks, acknowledgements, and sources of inspiration](#credits,-thanks,-acknowledgements,-and-sources-of-inspiration)
+ - [implementation notes](Implementation-Notes) regarding the Ornament + Crime module hardware and the Ornaments & Crimes firmware
+ - the [poem-mascot](pity-this-busy-monster,-manunkind) for this module and its firmware
 
 ### Startup
 
@@ -512,7 +515,7 @@ _Piqued_ is a a port of the envelope generator function from Mutable Instruments
 
 ### Controls
 
-_piqued_ presents quite a rich UI (user interface), which is harder to describe in words than it is to use. The following explanations should make sense as soon as you see the UI in action. Once seen, the interface becomes quite intuitive, we think.
+_Piqued_ presents quite a rich UI (user interface), which is harder to describe in words than it is to use. The following explanations should make sense as soon as you see the UI in action. Once seen, the interface becomes quite intuitive, we think.
 
 |Control|Function|
 |---|---|
@@ -535,7 +538,7 @@ _piqued_ presents quite a rich UI (user interface), which is harder to describe 
 |`CV3 ->` | same as `CV1 ->`, but for the CV3 input |
 |`CV4 ->` | same as `CV1 ->`, but for the CV4 input |
 |`Hard reset`| If set to on, the envelope will instantly restart at zero on the next received trigger/gate, rather than starting from the amplitude that it is at at the time that the trigger/gate signal is received. |
-| `Gate high` | when set to 'yes', forces the trigger/gate to high. This is useful when using the looping envelope types, which then just loop continuously, regardless of what is happen on their trigger/gate input, and thus they act as LFOs. |  
+| `Gate high` | when set to `Yes`, forces the trigger/gate to high. This is useful when using the looping envelope types, which then just loop continuously, regardless of what is happen on their trigger/gate input, and thus they act as LFOs. |  
 |`Attack shape`| sets the shape of the attack segment for the currently displayed envelope. Available shapes are listed in the table below.|
 |`Decay shape`|sets the shape of the decay segment for the currently displayed envelope. Available shapes are listed in the table below. |
 | `Release shape` |sets the shape of the release segment for the currently displayed envelope. Available shapes are listed in the table below. |
@@ -549,7 +552,7 @@ _piqued_ presents quite a rich UI (user interface), which is harder to describe 
 | `ASR' | Attack-Sustain-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the envelope stays at maximum level for as long as the gate input for it remains high (sustain), and then commences the release segment as soon as the gate signal goes low. |
 | `ADSAR` | is like an ADSR envelope, except that the attack segment re-triggers as soon as the sustain segment is finished, before proceeding to the release segment. |
 | `ADAR` | is like the ADR envelope, except that the attack segment re-triggers as soon as the decay segment has finished, before going into the release segment.|
-| 'AD loop' | is like the AD envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
+| `AD loop` | is like the AD envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
 | `ADR loop` |  is like the ADR envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
 | `ADAR loop` |  is like the ADAR envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
 
@@ -565,7 +568,6 @@ _piqued_ presents quite a rich UI (user interface), which is harder to describe 
 | `MeDip` | Medium dipper - has a medium sized dip on the way up or down. |
 | `LtDip` | Little dipper - has a little dip (more a ledge) on the way up or down. |
 | `Wiggl` | Wiggles - lots of wiggles on the way up or down. |
-
 
 ### Inputs and outputs
 
@@ -684,13 +686,14 @@ The screen is divided into quadrants, each showing a rolling display of the outp
  - investigate whether digital filtering of the byte beat audio stream is feasible, or useful
 
 ***
-# Thanks, acknowledgements, and sources of inspiration
+# Credits, thanks, acknowledgements, and sources of inspiration
 - mxmxmx for creating the module :)
 - Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
 - Automatonnetz sequencer heavily inspired by fcd72: https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/
 - Stephen from Noise Engineering for helpful notes and info
 - Olivier Gillet for the quantizer code in Braids and the Frames PolyLfo
 
+***
 ## B1 Known Issues/work-in-progress
 - Note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - Root quantization and output not verified yet
