@@ -502,7 +502,7 @@ The Rho and c parameters for the Lorenz and Rössler attractors respectively det
 
 ## Screensaver display
 
-The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+The screensaver show the A and B outputs in a vectorscope (X/Y) display on the left half of the screen, and the C and D outputs as a vectorscope display on the right half of the screen.
  
 ### Tips
 
@@ -647,10 +647,12 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |`Parameter 1`| ditto for the second adjustable parameter in the equation|
 |`Parameter 2`| ditto for the third adjustable parameter in the equation|
 |`Loop mode`| Enables loop mode, in which the phase accumulator is constrained to loop between specific start and end values, instead of between 0 and 4,294,967,296.|
-|`Loop begin ++`| Coarse loop begin point, range 0-255, value multiplied by 256. |
-|`Loop begin`| Fine loop begin point, range 0 - 255.|
-|`Loop end ++`| Coarse loop end point, range 0-255, value multiplied by 256.  |
-|`Loop end`| Fine loop end point, range 0 - 255. |
+|`Loop begin ++`| Coarse loop begin point, range 0-255|
+|`Loop begin +`| Medium loop begin point, range 0-255|
+|`Loop begin`| Fine loop begin point, range 0 - 255|
+|`Loop end ++`| Coarse loop end point, range 0-255  |
+|`Loop end +`| Medium loop end point, range 0-255 |
+|`Loop end`| Fine loop end point, range 0 - 255 |
 |`Trigger input`| Specified which of the 4 trigger inputs (TR1 to TR4) is used for the trigger input for `Step mode`|
 |`Step mode`| When set to on, the phase accumulator is incremented when a trigger or clock pulse is received on the digital (trigger) input specified by the `Trigger input` setting.|
 |`CV1 ->`| specifies which parameter CV1 is mapped to for this channel. Choices are `off`, `emu`, `spd`, `p0`, `p1`, `p2`, `beg++`, `beg`, `end++`, `end`. |
@@ -711,7 +713,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 - Patrick Dowling (aka pld)
   - design and implementation of loadable "apps" framework
   - conversion to interrupt and event-driven operation
-  - writing of super-fast frame-buffered DMA custom OLED display driver
+  - writing of super-fast double-buffered DMA custom OLED display driver
   - design and implementation of the scale editor used in the _CopierMaschine_ and _Quantermain_ apps, and the porting of the Mutable Instruments Braids note quantiser code
   - creation of an enhanced menu framework
   - porting of original ASR code by Max Stadler to the _CopierMaschine_ app
@@ -737,18 +739,16 @@ The screen is divided into quadrants, each showing a rolling display of the outp
   - lots of testing, debugging, and tweaking of code
 
 ## Thanks
- - Olivier Gillet of Mutable Instruments of all of the wonderful [open-source module code](https://github.com/pichenettes/eurorack) which we have ported to and re-used in O+C 
+ - enormous thanks to Olivier Gillet of Mutable Instruments of all of the wonderful [open-source module code](https://github.com/pichenettes/eurorack) which we have ported to and re-used in O+C 
  - Paul Stoffregen for creating the open-source [Teensy platform](https://www.pjrc.com/teensy/teensy31.html) and associated firmware libraries used by the O+C module
  - Bret Truchan for permission to use byte beats equations which he collected, devised  and curated for the excellent Microbe Modular [Equation Composer](http://microbemodular.com/products/equation-composer/overview) module, which is highly recommended for anyone interested in byte beats
- - Jonaton Liljedahl for permission to re-use byte Beat equations included with the iOS [BitWiz app](http://kymatica.com/Software/BitWiz)
  - Stephen from Noise Engineering for helpful notes and info about the neo-Riemannian transformation implementation in his [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module, which is highly recommended for anyone interested in tonnetz harmonies.
  
 ## Acknowledgements and sources of inspiration
  - the Noise Engineering [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module for introducing us to [neo-Riemannian transformations](https://en.wikipedia.org/wiki/Neo-Riemannian_theory) and harmonic tonnetz music theory
  - Frank Daniels (aka fcd72) for many of the [ideas behind the vector sequencer](https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/) used in the _Automatonnetz_ app
- - the alternative open-source firmware written by Matthias Puech (aka mqtthiqs) for the excellent and highly-desirable [XAOC Batumi](http://xaocdevices.com/main/batumi/) module for introducing us to the use of [May-Verhulst logistic maps](https://en.wikipedia.org/wiki/Logistic_map) as a semi-random value source. The frequency division capabilities in the _Quadraturia_ app and the waveform mixing capability that may be added to it were also inspired by the XAOC Batumi module
- - Hal Chamberlin (author of the excellent book “Musical Applications of Microprocessors”), Grant Richter (designer of the [Wiard NoiseRing](http://mamonu.weebly.com/wiard-noisering.html) module) and Tom Whitwell (designer of the popular [Music Thing Turing Machine](http://musicthing.co.uk/modular/?page_id=21) module) for the LFSR/Turing Machine idea - see [this reading list](http://musicthing.co.uk/modular/wp-content/uploads/2012/05/Random-Reading-List.pdf) assembled by Tom Whitwell for an introduction to the musical uses of LFSRs.
- - Fukushi Kawakami for his investigation of ASRs (analogue shift registers) for non-scientific purposes in the early 1970s
+ - the alternative open-source firmware for the excellent and highly-desirable [XAOC Batumi](http://xaocdevices.com/main/batumi/) module for introducing us to the use of [May-Verhulst logistic maps](https://en.wikipedia.org/wiki/Logistic_map) as a semi-random value source.
+ - Hal Chamberlin (author of the excellent book “Musical Applications of Microprocessors”), Grant Richter (designer of the [Wiard NoiseRing](http://mamonu.weebly.com/wiard-noisering.html) module) and Tom Whitwell (designer of the popular [Music Thing Turing Machine](http://musicthing.co.uk/modular/?page_id=21) module) for the LFSR/Turing Machine ideas - see [this reading list](http://musicthing.co.uk/modular/wp-content/uploads/2012/05/Random-Reading-List.pdf) assembled by Tom Whitwell for an introduction to the musical uses of LFSRs.
  
 ***
 
