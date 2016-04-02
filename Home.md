@@ -27,6 +27,7 @@ For information about the O+C module **hardware**, including DIY build details, 
 
 ### Appendices
  - [credits, thanks, acknowledgements, and sources of inspiration](#credits-thanks-acknowledgements-and-sources-of-inspiration)
+ - [Known issues and things to be checked and improved](#known-issues-and-things-to-be-checked-or-improved)
  - [implementation notes](Implementation-Notes) regarding the Ornament + Crime module hardware and the Ornaments & Crimes firmware
  - the [poem-mascot](pity-this-busy-monster,-manunkind) for this module and its firmware
 
@@ -689,40 +690,45 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 # Credits, thanks, acknowledgements, and sources of inspiration
 
 ## Credits (who did what)
-- Max Stadler (aka mxmxmx): creating the module (all hardware and circuit design, PCB layout, hardware debugging, build and calibration instructions)
-- Max Stadler (aka mxmxmx): writing all the original ASR (analogue shift register) firmware, including the menu system and calibration procedures
-- Patrick Dowling (aka pld), Max Stadler (ala mxmxmx) and Tim Churches (aka bennelong.bicyclist): the expanded Ornaments and Crimes firmware, as documented here
-  - Patrick Dowling:
-    - design and implementation of loadable "apps" framework
-    - conversion to interrupt and event-driven operation
-    - writing of super-fast frame-buffered DMA custom OLED display driver
-    - design and implementation of the scale editor used in the _CopierMaschine_ and _Quantermain_ apps, and the porting of the Mutable Instruments Braids note quantiser code
-    - creation of an enhanced menu framework
-    - porting of original ASR code by Max Stadler to the _CopierMaschine_ app
-    - the debugging displays
-    - design and implementation of the _Harrington 1200_ app, including the neo-Riemannian tonnetz transformation classes
-    - design and implementation of the _Automatonnetz_ vector sequencer app
-    - design and implementation of the _Quantermain_ quad quantiser app, based on the _CopierMaschine_ app, and including implementation of Turing machine internal source for it
-    - design and implementation of the _Quadraturia_ app, including porting the Mutable Instruments Frames Easter egg quadrature LFO code, and design and implementation of the waveform preview display
-    - design and implementation of the _Piqued_ app, including porting of the Mutable Instruments Peaks envelope generator code and creation of the very nifty envelope visualisation display 
-    - lots of the end user and system documentation
-    - lots of tweaks and improvements to the ham-fisted code written by Tim Churches 
-    - lots of testing, debugging, and tweaking of other code
-  - Max Stadler: 
-    - overall firmware framework and hardware interfacing abstractions
-    - original ASR and quantiser code, which became the _CopierMaschine_ app
-    - lots of testing, debugging, and tweaking of code
-  - Tim Churches:
-    - design and implementation of the _Low-rents_ app, including porting of the Mutable Instruments Stream Easter egg Lorenz attractor code, and addition of Rössler attractor
-    - design and implementation of the _Dialectic Ping Pong_ app, including porting of the bouncing ball physics simulation from the Mutable Instruments Peaks source code
-    - design and implementation of the _Viznutcracker, sweet!_ byte beats app, including the curation and porting of byte beats equations from various sources (see app documentation above for acknowledgement of those sources).
-    - suggesting the Harrington 1200 app and naming it, and design of the "circle of fifths" chord display using in its screensave (and in the Automatonnetz screensaver)
-    - suggesting that the fcd72 vector sequencer might be used, somehow or other
-    - addition of May-Verhulst logistic maps as an internal source for the _Quantermain_ app
-    - naming of the _Quadraturia_ app, and addition of frequency division and XOR capabilities to it
-    - addition of settable and additional segment shapes to the _Piqued_ app
-    - quite a lot of this documentation
-    - lots of testing, debugging, and tweaking of code
+
+### Hardware
+
+- Max Stadler (aka mxmxmx): all hardware and circuit design, PCB layout, hardware debugging, build and calibration instructions and procedures
+
+### Firmware
+- Max Stadler: 
+  - overall firmware framework and hardware interfacing abstractions
+  - original menu system design (still used) and calibration procedures
+  - original ASR and quantiser code, which became the _CopierMaschine_ app
+  - lots of testing, debugging, and tweaking of code
+
+- Patrick Dowling (aka pld)
+  - design and implementation of loadable "apps" framework
+  - conversion to interrupt and event-driven operation
+  - writing of super-fast frame-buffered DMA custom OLED display driver
+  - design and implementation of the scale editor used in the _CopierMaschine_ and _Quantermain_ apps, and the porting of the Mutable Instruments Braids note quantiser code
+  - creation of an enhanced menu framework
+  - porting of original ASR code by Max Stadler to the _CopierMaschine_ app
+  - the debugging displays
+  - design and implementation of the _Harrington 1200_ app, including the neo-Riemannian tonnetz transformation classes
+  - design and implementation of the _Automatonnetz_ vector sequencer app
+  - design and implementation of the _Quantermain_ quad quantiser app, based on the _CopierMaschine_ app, and including implementation of Turing machine internal source for it
+  - design and implementation of the _Quadraturia_ app, including porting the Mutable Instruments Frames Easter egg quadrature LFO code, and design and implementation of the waveform preview display
+  - design and implementation of the _Piqued_ app, including porting of the Mutable Instruments Peaks envelope generator code and creation of the very nifty envelope visualisation display 
+  - lots of the end user and system documentation
+  - lots of tweaks and improvements to the ham-fisted code written by Tim Churches 
+  - lots of testing, debugging, and tweaking of other code
+- Tim Churches (aka bennelong.bicyclist):
+  - design and implementation of the _Low-rents_ app, including porting of the Mutable Instruments Stream Easter egg Lorenz attractor code, and addition of Rössler attractor
+  - design and implementation of the _Dialectic Ping Pong_ app, including porting of the bouncing ball physics simulation from the Mutable Instruments Peaks source code
+  - design and implementation of the _Viznutcracker, sweet!_ byte beats app, including the curation and porting of byte beats equations from various sources (see app documentation above for acknowledgement of those sources).
+  - suggesting the Harrington 1200 app and naming it, and design of the "circle of fifths" chord display using in its screensaver (and in the Automatonnetz screensaver)
+  - suggesting that the fcd72 vector sequencer might be used, somehow or other
+  - addition of May-Verhulst logistic maps as an internal source for the _Quantermain_ app
+  - naming of the _Quadraturia_ app, and addition of frequency division and XOR capabilities to it
+  - addition of settable and additional segment shapes to the _Piqued_ app
+  - quite a lot of this documentation
+  - lots of testing, debugging, and tweaking of code
 
 ## Thanks
  - Olivier Gillet of Mutable Instruments of all of the wonderful [open-source module code](https://github.com/pichenettes/eurorack) which we have ported to and re-used in O+C 
@@ -740,7 +746,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
  
 ***
 
-## Known Issues and Things to be checked or improved
+# Known Issues and Things to be checked or improved
 - note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - root quantization and output not verified yet
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
@@ -753,4 +759,5 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 - CV control of dx/dy and other parameters in _Automatonnetz_
 - a note grid sequencer app
 - a quad free-running LFO app, possibly implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
+
 ***
