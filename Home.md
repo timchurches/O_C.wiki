@@ -107,7 +107,7 @@ Four little boxes jump up and down, representing the pitch CV output on each of 
 
 ## Harrington 1200
 
-This is a relatively straight-forward implementation of neo-Riemannian transformations for generating triad (three note chord) progressions (see the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document for more details on neo-Riemannian music theory).
+This is a relatively straight-forward implementation of neo-Riemannian transformations for generating triad (three note chord) progressions (see the [_Credits, thanks, acknowledgements, and sources of inspiration_](#credits,-thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document for more details on neo-Riemannian music theory).
 
 In settings mode, the top line of the display shows, from left to right:
  - the current root note for the root (initial) chord
@@ -320,7 +320,7 @@ When used as a voltage quantiser, for each of the four independent channels, the
 
 When the `CV source` is set to `Turing` or `Lgstc`, instead of reading a voltage on one of the CV inputs (CV1 to CV4), an internally generated value is used instead (for that channel - you can use Turing or Logistic internal sources on some channels and external CV sources on others).
 
-The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found in the [_Thanks, acknowledgements, and sources of inspiration_](#thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document.
+The `Turing` source uses a linear-feedback shift register (LFSR) randomly seeded with habit pattern, which is right-shifted by one bit at each clock step (read from the `Trigger source` for that channel). There is a settable probability that the least-significant bit is randomly each time the pattern is shifted by one. This arrangement was popularised in modular synthesis as the Richter Noise Ring and the Music Thing Turing Machine. The name of the latter module has been borrowed here. References to Turing Machines and LFSRs can be found in the [_Credits, thanks, acknowledgements, and sources of inspiration_](#credits,-thanks,-acknowledgements,-and-sources-of-inspiration) section at the end of this document.
 
 If a Turing Machine has been selected as as the `CV Source`, then the following additional settings are made available:
 
@@ -687,27 +687,70 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ***
 # Credits, thanks, acknowledgements, and sources of inspiration
-- mxmxmx for creating the module :)
-- Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
-- Automatonnetz sequencer heavily inspired by fcd72: https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/
-- Stephen from Noise Engineering for helpful notes and info
-- Olivier Gillet for the quantizer code in Braids and the Frames PolyLfo
 
+## Credits (who did what)
+- Max Stadler (aka mxmxmx): creating the module (all hardware and circuit design, PCB layout, hardware debugging, build and calibration instructions)
+- Max Stadler (aka mxmxmx): writing all the original ASR (analogue shift register) firmware, including the menu system and calibration procedures
+- Patrick Dowling (aka pld), Max Stadler (ala mxmxmx) and Tim Churches (aka bennelong.bicyclist): the expanded Ornaments and Crimes firmware, as documented here
+  - Patrick Dowling:
+    - design and implementation of loadable "apps" framework
+    - conversion to interrupt and event-driven operation
+    - writing of super-fast frame-buffered DMA custom OLED display driver
+    - design and implementation of the scale editor used in the _CopierMaschine_ and _Quantermain_ apps, and the porting of the Mutable Instruments Braids note quantiser code
+    - creation of an enhanced menu framework
+    - porting of original ASR code by Max Stadler to the _CopierMaschine_ app
+    - the debugging displays
+    - design and implementation of the _Harrington 1200_ app, including the neo-Riemannian tonnetz transformation classes
+    - design and implementation of the _Automatonnetz_ vector sequencer app
+    - design and implementation of the _Quantermain_ quad quantiser app, based on the _CopierMaschine_ app, and including implementation of Turing machine internal source for it
+    - design and implementation of the _Quadraturia_ app, including porting the Mutable Instruments Frames Easter egg quadrature LFO code, and design and implementation of the waveform preview display
+    - design and implementation of the _Piqued_ app, including porting of the Mutable Instruments Peaks envelope generator code and creation of the very nifty envelope visualisation display 
+    - lots of the end user and system documentation
+    - lots of tweaks and improvements to the ham-fisted code written by Tim Churches 
+    - lots of testing, debugging, and tweaking of other code
+  - Max Stadler: 
+    - overall firmware framework and hardware interfacing abstractions
+    - original ASR and quantiser code, which became the _CopierMaschine_ app
+    - lots of testing, debugging, and tweaking of code
+  - Tim Churches:
+    - design and implementation of the _Low-rents_ app, including porting of the Mutable Instruments Stream Easter egg Lorenz attractor code, and addition of Rössler attractor
+    - design and implementation of the _Dialectic Ping Pong_ app, including porting of the bouncing ball physics simulation from the Mutable Instruments Peaks source code
+    - design and implementation of the _Viznutcracker, sweet!_ byte beats app, including the curation and porting of byte beats equations from various sources (see app documentation above for acknowledgement of those sources).
+    - suggesting the Harrington 1200 app and naming it, and design of the "circle of fifths" chord display using in its screensave (and in the Automatonnetz screensaver)
+    - suggesting that the fcd72 vector sequencer might be used, somehow or other
+    - addition of May-Verhulst logistic maps as an internal source for the _Quantermain_ app
+    - naming of the _Quadraturia_ app, and addition of frequency division and XOR capabilities to it
+    - addition of settable and additional segment shapes to the _Piqued_ app
+    - quite a lot of this documentation
+    - lots of testing, debugging, and tweaking of code
+
+## Thanks
+ - Olivier Gillet of Mutable Instruments of all of the wonderful [open-source module code](https://github.com/pichenettes/eurorack) which we have ported to and re-used in O+C 
+ - Paul Stoffregen for creating the open-source [Teensy platform](https://www.pjrc.com/teensy/teensy31.html) and associated firmware libraries used by the O+C module
+ - Bret Truchan for permission to use byte beats equations which he collected, devised  and curated for the excellent Microbe Modular [Equation Composer](http://microbemodular.com/products/equation-composer/overview) module, which is highly recommended for anyone interested in byte beats
+ - Jonaton Liljedahl for permission to re-use byte Beat equations included with the iOS [BitWiz app](http://kymatica.com/Software/BitWiz)
+- Stephen from Noise Engineering for helpful notes and info about the neo-Riemannian transformation implementation in his [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module, which is highly recommended for anyone interested in tonnetz harmonies.
+ 
+## Acknowledgements and sources of inspiration
+ - the Noise Engineering [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/) module for introducing us to neo-Riemannian transformations and harmonic tonnetz music theory
+ - Frank Daniels (aka fcd72) for many of the [ideas behind the vector sequencer](https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/) used in the _Automatonnetz_ app
+ - the alternative open-source firmware written by Matthias Puech (aka mqtthiqs) for the excellent and highly-desirable [XAOC Batumi](http://xaocdevices.com/main/batumi/) module for introducing us to the use of [May-Verhulst logistic maps](https://en.wikipedia.org/wiki/Logistic_map) as a semi-random value source. The frequency division capabilities in the _Quadraturia_ app and the waveform mixing capability that may be added to it were also inspired by the XAOC Batumi module
+ - Hal Chamberlin (author of the excellent book “Musical Applications of Microprocessors”), Grant Richter (designer of the [Wiard NoiseRing](http://mamonu.weebly.com/wiard-noisering.html) module) and Tom Whitwell (designer of the popular [Music Thing Turing Machine](http://musicthing.co.uk/modular/?page_id=21) module) for the LFSR/Turing Machine idea - see [this reading list](http://musicthing.co.uk/modular/wp-content/uploads/2012/05/Random-Reading-List.pdf) assembled by Tom Whitwell for an introduction to the musical uses of LFSRs.
+ - Fukushi Kawakami for his investigation of ASRs (analogue shift registers) for non-scientific purposes in the early 1970s
+ 
 ***
-## B1 Known Issues/work-in-progress
-- Note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
-- Root quantization and output not verified yet
+
+## Known Issues and Things to be checked or improved
+- note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
+- root quantization and output not verified yet
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
-
-***
-
-# Roadmap
 - More flexible quantizer implementation in 4x mode
  - ~~SCALA-style scale definitions~~ => using Braids' quantizer
  - ~~Check hysteresis/ADC jitter since I've been able to find settings where it's "stuck" between two steps in cont mode~~ => internally ADC sampling/smoothing improved, seems good enough
  - bit-mask or other way to choose which notes in scale are active
  - ~~(meaningful) linking of channels and/or offsets?~~ => Source CV is selectable, original source is used as transpose
 - Extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
-- CV control of dx/dy and other parameters
-- Note grid sequencer (TBD)
-- quad free-running LFO, implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
+- CV control of dx/dy and other parameters in _Automatonnetz_
+- a note grid sequencer app
+- a quad free-running LFO app, possibly implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
+***
