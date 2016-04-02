@@ -26,7 +26,7 @@ For information about the O+C module **hardware**, including DIY build details, 
 - ca. 85mA (@ 12V)
 
 ### Appendices
- - [credits, thanks, acknowledgements, and sources of inspiration](#credits,-thanks,-acknowledgements,-and-sources-of-inspiration)
+ - [credits, thanks, acknowledgements, and sources of inspiration](#credits-thanks-acknowledgements-and-sources-of-inspiration)
  - [implementation notes](Implementation-Notes) regarding the Ornament + Crime module hardware and the Ornaments & Crimes firmware
  - the [poem-mascot](pity-this-busy-monster,-manunkind) for this module and its firmware
 
