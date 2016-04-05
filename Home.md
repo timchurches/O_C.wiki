@@ -773,5 +773,6 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 - CV control of dx/dy and other parameters in _Automatonnetz_
 - a note grid sequencer app
 - a quad free-running LFO app, possibly implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
+- port some of the capabilities of the [_temps utile_](https://github.com/mxmxmx/temps_utile-/wiki/Temps-Utile) module to O+C
 
 ***
