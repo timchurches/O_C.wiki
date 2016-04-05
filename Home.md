@@ -15,7 +15,7 @@ Ornaments & Crimes (considerably) extends the original firmware for the Ornament
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
 - teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4).
-- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, 'in-the-loop' compensated, for best DC accuracy. 
+- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, "in-the-loop" compensated, for best DC accuracy. 
 - 4x CV inputs, -3.5v / +6.5v, 12bit, 100k input impedance.
 - 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
 - two rotary encoders, with built-in push switches.
@@ -330,7 +330,7 @@ If a Turing Machine has been selected as as the `CV Source`, then the following 
 |---|---|
 | `LFSR length` | Length of the linear feedback shift register, in bits, range 2 to 32 |
 | `LFSR p` | Probability that the least significant bit will be flipped when it to copied |
-| `LFSR range' | The range or span of notes available to the LFSR (Turing Machine) to select a note from |
+| `LFSR range` | The range or span of notes available to the LFSR (Turing Machine) to select a note from |
 
 If a Logistic Map has been selected as as the `CV Source`, then the following additional settings are made available:
 
@@ -554,7 +554,7 @@ _Piqued_ presents quite a rich UI (user interface), which is harder to describe 
 | `AD`         | Attack-Decay: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak, regardless of whether the gate or trigger signal is still high. |
 | `ADSR`       |Attack-Decay-Sustain-Release: just like every other ADSR envelope |
 | `ADR` | Attack-Decay-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak. The sustain level is an inflection pint for the decay - when the decay reaches the sustain level, the release segment immediately commences, regardless of whether the gate or trigger signal is still high.|
-| `ASR' | Attack-Sustain-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the envelope stays at maximum level for as long as the gate input for it remains high (sustain), and then commences the release segment as soon as the gate signal goes low. |
+| `ASR` | Attack-Sustain-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the envelope stays at maximum level for as long as the gate input for it remains high (sustain), and then commences the release segment as soon as the gate signal goes low. |
 | `ADSAR` | is like an ADSR envelope, except that the attack segment re-triggers as soon as the sustain segment is finished, before proceeding to the release segment. |
 | `ADAR` | is like the ADR envelope, except that the attack segment re-triggers as soon as the decay segment has finished, before going into the release segment.|
 | `AD loop` | is like the AD envelope, except that it automatically re-triggers for as long as the trigger/gate input for it is high (see also the `Gate high` setting) |
