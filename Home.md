@@ -516,7 +516,7 @@ If you have an oscilloscope capable of displaying X/Y (vectorscope) signals, try
 
 ## Piqued
 
-_Piqued_ is a a port of the envelope generator function from Mutable Instruments Peaks. Piqued provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope duration parameters for each segment of each envelope. Triggers for each of the four envelopes can also be mapped from any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
+_Piqued_ is a a port of the envelope generator function from the open-source [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module. _Piqued_ provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope duration parameters for each segment of each envelope. Triggers for each of the four envelopes can also be mapped from any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
 
 ### Controls
 
@@ -538,6 +538,9 @@ _Piqued_ presents quite a rich UI (user interface), which is harder to describe 
 |---|---|
 |(envelope type)| the type of envelope (segment nomenclature is standard: A=attack, D=decay, S=sustain (level) and R=release). Available envelope types are described in the table below.|
 |`Trigger input`| specifies which trigger/gate input, TR1 to TR4, is used to trigger or gate the envelope on the channel currently displayed. |
+|`Tr delay msecs` | trigger delay in milliseconds (range 0 to 999 milliseconds). If you set a trigger delay of greater than zero, then the envelope for that channel will not "fire" (commence its attack segment) until the specified delay has elapsed. The delay in milliseconds and the delay in seconds are added together, allowing very fine control over the delay.|
+|`Tr delay secs` | trigger delay in seconds (range 0 to 64 seconds) - see `Tr delay mess` above`. |
+|`Tr ignore` | ignore new triggers during trigger delay period. If this setting is `No` (the default), then any new trigger received during a trigger delay period will reset the trigger delay time to zero. For example, if a trigger delay of 10 seconds is set, and a trigger is received, then _Piqued_ will commence a 10 second delay period for that channel. If after 5 seconds has passed, a new trigger is received, then the 10 second delay starts again, and the envelope will finally "fire" 15 seconds after the first trigger was received. However, if `Tr ignore` is set to `Yes`, then subsequent triggers received during the delay period are ignored (for that channel), and in the preceding example, the envelope would fire 10 seconds after the first trigger was received. |
 |`CV1 ->` | sets the mapping from the CV1 input. The value on CV1 can be ignored (`None`) or sent to control the duration of one of: Att(ack), Dec(ay), Sus(tain) (level, not duration) and Rel(ease). The values are added to whatever is set for these duration/level parameters via the menu settings. |
 |`CV2 ->` | same as `CV1 ->`, but for the CV2 input |
 |`CV3 ->` | same as `CV1 ->`, but for the CV3 input |
