@@ -702,6 +702,8 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Credits (who did what)
 
+We welcome contributions from others (ideally via _pull_ requests on GitHub) to O+C, and are keen to acknowledge any contributions in some detail. To make detailed acknowledgements easier, we have documented here the contributions of the original developers of O+C and the Ornaments & Crimes firmware. If you make a contribution which is included the firmware, we'll add your name, below. 
+
 ### Hardware
 
 - Max Stadler (aka mxmxmx): 
@@ -741,6 +743,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
   - suggesting that the fcd72 vector sequencer might be used, somehow or other
   - addition of May-Verhulst logistic maps as an internal source for the _Quantermain_ app
   - naming of the _Quadraturia_ app, and addition of frequency division and XOR capabilities to it
+  - addition of trigger delays to _Piqued_
   - addition of settable and additional segment shapes to the _Piqued_ app
   - quite a lot of this documentation
   - lots of testing, debugging, and tweaking of code
