@@ -20,10 +20,10 @@ For information about the O+C module **hardware**, including DIY build details, 
 - 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
 - two rotary encoders, with built-in push switches.
 - two push buttons.
-- 128x64 1.3" OLED display.
-- trigger-to-quantized-output latency < 100us
-- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz.
-- ca. 85mA (@ 12V)
+- 128x64 1.3" OLED display (with an SPI interface and SH1106 driver chip - see the [build instructions]((https://github.com/mxmxmx/O_C/wiki/hardware-basics))).
+- trigger-to-quantized-output latency < 100 microseconds
+- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz. Digital inputs are read at 16.6 KHz - this ensures very low latency.
+- +/-12V power only, ca. 85mA power draw on +12V bus, much less on -12V bus)
 
 ### Appendices
  - [credits, thanks, acknowledgements, and sources of inspiration](#credits-thanks-acknowledgements-and-sources-of-inspiration)
@@ -587,13 +587,13 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ### Possible future enhancements 
 
- - add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel, possibly CVable
+ - ~~add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel~~, possibly externally CVable (done, but not currently under external CV control)
 
  - add more envelope types with more segments (the Peaks envelope model is quite general allows for an arbitrary number of segments per envelope).
 
  - add more envelope segment shapes
 
- - add some of the features from the ADDAC505 Mille Plateaux module, in particular: sustain time (i.e. internal gate duration!), and start and end amplitudes for each segment
+ - add some of the features from the ADDAC505 Mille Plateaux module, in particular: sustain time (i.e. internally generated gate duration - what a great idea!), and non-zero start and end amplitudes for each segment (also a great idea).
 
 ***
 
@@ -760,6 +760,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 ***
 
 # Known Issues and Things to be checked or improved
+- the 16.6 kHz DAC update rate means that audible digital aliasing is present when the output is used as an audio source - which is why the only app intended as an audio source is _Viznutcracker, sweet!_, which, as a byte beat generator, **depends** on lots of horrible digital aliasing and related digital artefacts to create its distinct sound. That said, several of the other apps can produce signals in the audio range, but you may need to use them with a low-pass filter to remove some of the aliasing noise (if you wish - some people like the inharmonic "sizzle"). Anyway, just be aware that O+C is intended to be used as a pitch CV generator, and as a slow modulation CV source, not as audio oscillator or audio signal generator. In theory, some of the digital aliasing may "bleed through" into the audio domain even when the O+C is used as a modulation CV source (eg as an envelope generator or LFO modulating a VCF cut-off or VCA gain). We have not found that to be a problem in practice, but if it does become apparent, then you can always interpose a low-pass filter between the O+C and whatever is being modulated. However, this is unlikely to be required. Note that for its original designed purpose, as a module that deals with pitch CVs, the 16.6 KHz DAC update rate is not a problem.
 - note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - root quantization and output not verified yet
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
