@@ -311,6 +311,7 @@ The output accuracy should be excellent due to the use of a precision Texas Inst
 |`CV Source`| external CV source (CV1 to CV4) or internal value source (Turing Machine or Lgstc (logistic map) for the current channel|
 |`Trigger source`| Trigger input source (TR1 to TR4, or `cont` for continuous quantisation) for the current channel |
 |`Clock div`| Clock divider for the trigger input selected for the current channel (note: the same trigger source may have different clock dividers set in each channel)|
+|`Trigger delay`| is the delay between receiving a trigger (or gate rising-edge) on the chosen trigger input for the current channel, and the input voltage being sampled. It defaults to off (no delay beyond the normal latency, which is less than 100 microseconds), but available values span 60 to 480 microseconds in 60 microsecond steps. Setting a delay may help prevent jitter when quantising pitch voltage sources that take a little while to stabilise.|
 |`Octave`| Octave transposition up or down (Up and Down buttons also do this) of output CV for current channel, after quantisation |
 |`Transpose`| Semitone transpose up or down of output CV for current channel, after quantisation |
 |`Fine`| Fine tuning control, adjusts the pitch CV for the current channel up or down in tiny increments. |
@@ -368,6 +369,9 @@ Disabling quantisation when using a Turing Machine or Logistic map as a source a
 
 ### Possible future enhancements 
  - portamento! Possibly with settable speeds in either direction, and a choice of curves and easing (spring physics portamento, perhaps?)
+ - ~adjustable sampling delay, as in Braids~ (done!)
+ - user-adjustable hysteresis parameters to fine-tune latency vs jitter for various scenarios and use-cases
+ - are there any useful ideas or concepts in the [Barton User Writable Quantizer](http://www.bartonmusicalcircuits.com/uwq/documentation.pdf) that could be added to _Quantermain_?
 
 ***
 
