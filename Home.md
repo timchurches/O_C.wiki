@@ -702,7 +702,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Credits (who did what)
 
-We welcome contributions from others (ideally via _pull_ requests on GitHub) to O+C, and are keen to acknowledge any contributions in some detail. To make detailed acknowledgements easier, we have documented here the contributions of the original developers of O+C and the Ornaments & Crimes firmware. If you make a contribution which is included the firmware, we'll add your name, below. 
+We welcome contributions from others (ideally via _pull_ requests on GitHub) to the Ornaments & Crimes firmware, and we will acknowledge any such contributions in detail. To make such detailed acknowledgements easier, we have documented here the contributions of the original developers of O+C and the Ornaments & Crimes firmware. If you make a contribution which is included the firmware, we'll add your name! 
 
 ### Hardware
 
@@ -735,6 +735,7 @@ We welcome contributions from others (ideally via _pull_ requests on GitHub) to 
   - lots of the end user and system documentation
   - lots of tweaks and improvements to the ham-fisted code written by Tim Churches 
   - lots of testing, debugging, and tweaking of other code
+
 - Tim Churches (aka bennelong.bicyclist):
   - design and implementation of the _Low-rents_ app, including porting of the Mutable Instruments Stream Easter egg Lorenz attractor code, and addition of Rössler attractor
   - design and implementation of the _Dialectic Ping Pong_ app, including porting of the bouncing ball physics simulation from the Mutable Instruments Peaks source code
