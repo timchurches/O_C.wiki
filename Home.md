@@ -1,6 +1,8 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). The apps currently available in Ornaments & Crimes are:
+Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping ideas and testing them as an app. That said, none of the apps are intended to be just toys, and some provide very sophisticated capabilities not currently found in any other module. 
+
+The apps currently available in Ornaments & Crimes are:
 
 - [_CopierMaschine_](#copiermaschine) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
 - [_Harrington 1200_](#harrington-1200) provides basic neo-Riemannian Tonnetz transformations, triggered by the digital (gate/trigger) inputs
@@ -22,7 +24,7 @@ For information about the O+C module **hardware**, including DIY build details, 
 - two push buttons.
 - 128x64 1.3" OLED display (with an SPI interface and SH1106 driver chip - see the [build instructions]((https://github.com/mxmxmx/O_C/wiki/hardware-basics))).
 - trigger-to-quantized-output latency < 100 microseconds
-- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz. Digital inputs are read at 16.6 KHz - this ensures very low latency.
+- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but in many of the "apps" running on O+C, 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz. Digital inputs are read at 16.6 KHz - this ensures very low latency.
 - +/-12V power only, ca. 85mA power draw on +12V bus, much less on -12V bus)
 
 ### Appendices
@@ -415,9 +417,9 @@ Setting | Meaning |
 | `B freq ratio` | sets the frequency ratio at which LFO2 (channel B) runs wrt the master LFO (LFO1, channel A). The default is `unity`, so that it runs at the same frequency as channel A. Available ratios are 4/5, 2/3, 3/5, 1/2, 2/5, 1/3, 1/4, 1/5, 1/6, 1/7, 1/8, 1/9, 1/10, 1/11, 1/12, 1/13, 1/14, 1/15 and 1/16.|
 | `C freq ratio` | does the same as `B freq ratio`, except for the channel C LFO.|
 | `D freq ratio` | _likewise_ |
-| `B XOR A` | if enabled causes the 16 bits of the channel B LFO current value to be bit-wise XORed with the bits of the channel A LFO current value before being output on channel B. Available settings are `Off`, or 1 to 8, where the number refers to the number of bit of right-shift that are carried out before bit-XORing. bit-XORing can create digital noise at audio rates, but at slower modulation rates, all sorts of interesting "toothed" or other geometric patterns may emerge - but with very sharp transitions in amplitude. Try feeding it into the cut-off of a LPF (a technique shown in a basil video). |
-| `C XOR B` |  if enabled causes the 16 bits of the channel C LFO current value to be bit-wise XORed with the bits of the channel B LFO current value (prior to it being XORed with channel A if `B XOR A` is also enabled) before being output on channel C. |
-| `D XOR C` |  if enabled causes the 16 bits of the channel D LFO current value to be bit-wise XORed with the 16 bits of the channel C LFO current value (prior to it being XORed with channel B if `C XOR B` is also enabled) before being output on channel D. |
+| `B XOR A` | if enabled causes the 16 bits of the channel B LFO current value to be bit-wise XORed with the bits of the channel A LFO current value before being output on channel B. Available settings are `Off`, or 1 to 8, where the number refers to the number of bit of right-shift that are carried out before bit-XORing. bit-XORing can create digital noise at audio rates, but at slower modulation rates, all sorts of interesting "toothed" or other geometric patterns may emerge - but with very sharp transitions in amplitude. Try feeding it into the cut-off of a LPF (a technique shown in a Bastl video). |
+| `C XOR A` |  if enabled causes the 16 bits of the channel C LFO current value to be bit-wise XORed with the bits of the channel A LFO current value.|
+| `D XOR A` |  if enabled causes the 16 bits of the channel D LFO current value to be bit-wise XORed with the 16 bits of the channel A LFO current value. |
 
 ## Screensaver display
 
@@ -650,7 +652,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |Setting | Meaning |
 | --- | --- |
 |`Equation` | Byte beat equation (see table below)|
-|`Speed` | 0 to 255. 255 equates to a 16.6 kHz sample rate (i.e. the phase accumulator advances 16,666 times per second). There is a rough quadratic scalling of lower rates, eaning that 0 is quite slow.|
+|`Speed` | 0 to 255. 255 equates to a 16.6 kHz sample rate (i.e. the phase accumulator advances 16,666 times per second). There is a rough quadratic scaling of lower rates, eaning that 0 is quite slow.|
 |`Parameter 0`| The first adjustable parameter in the chosen equation. Range 0 to 255, but some parameter settings in some equations do not produce any output, or do not produce output for all values of the phase accumulator (be patient!)|
 |`Parameter 1`| ditto for the second adjustable parameter in the equation|
 |`Parameter 2`| ditto for the third adjustable parameter in the equation|
@@ -765,7 +767,7 @@ We welcome contributions from others (ideally via _pull_ requests on GitHub) to 
 ***
 
 # Known Issues and Things to be checked or improved
-- the 16.6 kHz DAC update rate means that audible digital aliasing is present when the output is used as an audio source - which is why the only app intended as an audio source is _Viznutcracker, sweet!_, which, as a byte beat generator, **depends** on lots of horrible digital aliasing and related digital artefacts to create its distinct sound. That said, several of the other apps can produce signals in the audio range, but you may need to use them with a low-pass filter to remove some of the aliasing noise (if you wish - some people like the inharmonic "sizzle"). Anyway, just be aware that O+C is intended to be used as a pitch CV generator, and as a slow modulation CV source, not as audio oscillator or audio signal generator. In theory, some of the digital aliasing may "bleed through" into the audio domain even when the O+C is used as a modulation CV source (eg as an envelope generator or LFO modulating a VCF cut-off or VCA gain). We have not found that to be a problem in practice, but if it does become apparent, then you can always interpose a low-pass filter between the O+C and whatever is being modulated. However, this is unlikely to be required. Note that for its original designed purpose, as a module that deals with pitch CVs, the 16.6 KHz DAC update rate is not a problem.
+- the 16.6 kHz DAC update rate means that audible digital aliasing is present when the output is used as an audio source - which is why the only app intended as an audio source is _Viznutcracker, sweet!_, which, as a byte beat generator, **depends** on lots of horrible digital aliasing and related digital artefacts to create its distinct sound. That said, several of the other apps can produce signals in the audio range, but you may need to use them with a low-pass filter to remove some of the aliasing noise (if you wish - some people like the inharmonic "sizzle" of digital aliasing). Anyway, just be aware that O+C is intended to be used as a pitch CV generator, and as a slow modulation CV source, not as audio oscillator or audio signal generator. In theory, some of the digital aliasing may "bleed through" into the audio domain even when the O+C is used as a modulation CV source (eg as an envelope generator or LFO modulating a VCF cut-off or VCA gain). We have not found that to be a problem in practice, but if it does become apparent, then you can always interpose a low-pass filter between the O+C and whatever is being modulated. WMD make a module exactly for this purpose: the [Quad Anti-aliasing Filter (QAAF)](https://www.wmdevices.com/collections/eurorack-modules/products/quad-anti-aliasing-filter-qaaf). However, this is unlikely to be required. Note that for its original designed purpose, as a module that deals with or generates pitch CVs, the 16.6 KHz DAC update rate is not a problem.
 - note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - root quantization and output not verified yet
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
@@ -774,10 +776,10 @@ We welcome contributions from others (ideally via _pull_ requests on GitHub) to 
  - ~~Check hysteresis/ADC jitter since I've been able to find settings where it's "stuck" between two steps in cont mode~~ => internally ADC sampling/smoothing improved, seems good enough
  - bit-mask or other way to choose which notes in scale are active
  - ~~(meaningful) linking of channels and/or offsets?~~ => Source CV is selectable, original source is used as transpose
-- Extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
+- extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
 - CV control of dx/dy and other parameters in _Automatonnetz_
 - a note grid sequencer app
 - a quad free-running LFO app, possibly implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
-- port some of the capabilities of the [_temps utile_](https://github.com/mxmxmx/temps_utile-/wiki/Temps-Utile) module to O+C
+- port some of the clock and gate/trigger logic capabilities of the [_temps utile_](https://github.com/mxmxmx/temps_utile-/wiki/Temps-Utile) module to O+C
 
 ***
