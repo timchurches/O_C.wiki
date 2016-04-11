@@ -1,6 +1,6 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping ideas and testing them as an app. That said, none of the apps are intended to be just toys, and some provide very sophisticated capabilities not currently found in any other module. 
+Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping ideas and testing them as an app. That said, none of the apps are intended to be just toys, and some provide sophisticated capabilities not currently found in any other module. 
 
 The apps currently available in Ornaments & Crimes are:
 
@@ -559,7 +559,7 @@ _Piqued_ presents quite a rich UI (user interface), which is harder to describe 
 |--------------|-------------|
 | `AD`         | Attack-Decay: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak, regardless of whether the gate or trigger signal is still high. |
 | `ADSR`       |Attack-Decay-Sustain-Release: just like every other ADSR envelope |
-| `ADR` | Attack-Decay-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak. The sustain level is an inflection pint for the decay - when the decay reaches the sustain level, the release segment immediately commences, regardless of whether the gate or trigger signal is still high.|
+| `ADR` | Attack-Decay-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the decay segment follows immediately after the attack segment has reached its peak. The sustain level is an inflection point for the decay - when the decay reaches the sustain level, the release segment immediately commences, regardless of whether the gate or trigger signal is still high. See the _Tips_ section below on how to use re ADR mode as an AHR/AHD (attack-hold-release or attack-hold-decay) envelope generator with trigger signals.|
 | `ASR` | Attack-Sustain-Release: the attack segment commences on receipt of a trigger or on the rising edge of a gate signal, and the envelope stays at maximum level for as long as the gate input for it remains high (sustain), and then commences the release segment as soon as the gate signal goes low. |
 | `ADSAR` | is like an ADSR envelope, except that the attack segment re-triggers as soon as the sustain segment is finished, before proceeding to the release segment. |
 | `ADAR` | is like the ADR envelope, except that the attack segment re-triggers as soon as the decay segment has finished, before going into the release segment.|
@@ -584,9 +584,12 @@ _Piqued_ presents quite a rich UI (user interface), which is harder to describe 
 
 Trigger input and CV1 to CV4 are mappable per-channel via the menu, as described above. Outputs for envelopes A to D appear on outputs A to D respectively.
 
-## Screensaver display
+### Screensaver display
 
 The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+
+### Tips and tricks
+ - the ADR mode can also be used as an AHR (attack-hold-release, sometimes also called AHD (attack-hold-decay)) envelope generator. AHR envelope are useful when you want to generate an envelope with a flat sustain period, which usually requires a gate input with some duration. If you only have trigger signals, that is, short pulses, then you can create an AHR envelope by choosing ADR mode, and setting the sustain inflection point to 255 (maximum). By doing that, the decay segment falls from maximum value to... maximum value - in other words, it's flat! The decay segment time/duration then sets the hold duration after a trigger is received. Also try setting the sustain level in ADR mode to something a little bit less than 255 (say 230), and set the decay shape to Wiggle. Now you have an AHR envelope with a wiggly and slightly downsloping plateau segment. Several variations on this theme are possible.
 
 ### Possible future enhancements 
 
