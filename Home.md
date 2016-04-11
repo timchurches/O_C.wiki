@@ -17,7 +17,7 @@ The apps currently available in Ornaments & Crimes are:
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
 - teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4).
-- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, "in-the-loop" compensated, for best DC accuracy. 
+- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, "in-the-loop" compensated, for best DC accuracy, with 9 calibration points at -3v to +6V per channel settable in firmware to ensure excellent linearity. 
 - 4x CV inputs, -3.5v / +6.5v, 12bit, 100k input impedance.
 - 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
 - two rotary encoders, with built-in push switches.
