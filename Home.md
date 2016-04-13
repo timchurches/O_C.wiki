@@ -771,8 +771,9 @@ We welcome contributions from others (ideally via _pull_ requests on GitHub) to 
 
 # Known Issues and Things to be checked or improved
 - the 16.6 kHz DAC update rate means that audible digital aliasing is present when the output is used as an audio source - which is why the only app intended as an audio source is _Viznutcracker, sweet!_, which, as a byte beat generator, **depends** on lots of horrible digital aliasing and related digital artefacts to create its distinct sound. That said, several of the other apps can produce signals in the audio range, but you may need to use them with a low-pass filter to remove some of the aliasing noise (if you wish - some people like the inharmonic "sizzle" of digital aliasing). Anyway, just be aware that O+C is intended to be used as a pitch CV generator, and as a slow modulation CV source, not as audio oscillator or audio signal generator. In theory, some of the digital aliasing may "bleed through" into the audio domain even when the O+C is used as a modulation CV source (eg as an envelope generator or LFO modulating a VCF cut-off or VCA gain). We have not found that to be a problem in practice, but if it does become apparent, then you can always interpose a low-pass filter between the O+C and whatever is being modulated. WMD make a module exactly for this purpose: the [Quad Anti-aliasing Filter (QAAF)](https://www.wmdevices.com/collections/eurorack-modules/products/quad-anti-aliasing-filter-qaaf). However, this is unlikely to be required. Note that for its original designed purpose, as a module that deals with or generates pitch CVs, the 16.6 KHz DAC update rate is not a problem.
-- note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
-- root quantization and output not verified yet
+- when used as an LFO (that is, the Quadrature app), the waveform is not symmetrically bipolar, because the output range of the module is -3V to +6V.
+- ~~note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes~~ => fixed!
+- ~~root quantization and output not verified yet~~ => verified!
 - ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
 - More flexible quantizer implementation in 4x mode
  - ~~SCALA-style scale definitions~~ => using Braids' quantizer
