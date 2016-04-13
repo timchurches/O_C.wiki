@@ -783,6 +783,6 @@ We welcome contributions from others (ideally via _pull_ requests on GitHub) to 
 - CV control of dx/dy and other parameters in _Automatonnetz_
 - a note grid sequencer app
 - a quad free-running LFO app, possibly implementing some of the features of the [Modcan Quad LFO](http://www.modcan.com/emodules/quadlfo.html) module.
-- port some of the clock and gate/trigger logic capabilities of the [_temps utile_](https://github.com/mxmxmx/temps_utile-/wiki/Temps-Utile) module to O+C
+- port some of the clock and gate/trigger logic capabilities of the [_temps utile_](https://github.com/mxmxmx/temps_utile-/wiki/Temps-Utile) module to O+C. The functionality of the [Bastl Little Nerd](https://www.youtube.com/watch?&v=zYJJLJF9l4A) module could also be replicated, although with only 4 outputs, but 4 independent clock inputs, instead of just 2.
 
 ***
