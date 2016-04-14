@@ -443,6 +443,8 @@ Low-rents is a port of the [Lorenz attractor](https://en.wikipedia.org/wiki/Lore
 
 Two independent function generators are provided (referred to here as Generator 1 and Generator 2), with each generator calculating *both* the Lorenz and Rössler functions simultaneously, using the same phase accumulator, but with the rate/speed of each generator independently settable. Both the Lorenz and the Rössler functions output three values (_x_, _y_ & _z_), and various combinations of these can be mapped to the four output channels. The chaotic strange attractors work best as slow modulation functions.
 
+Note that the output voltage range of the O+C module is asymmetrical (about -3V to +6V) - because it was designed to process pitch CVs. Therefore the output of the _Low-rents_ app is not centred about 0V.
+
 |IO|Function|
 |---|---|
 | TR1 | Reset phase of generator 1|
@@ -595,11 +597,15 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
  - ~~add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel~~, possibly externally CVable (done, but not currently under external CV control)
 
+ - add the ability to have the trigger delay take random values (with a settable range), so that there is varying "swing"
+
  - add more envelope types with more segments (the Peaks envelope model is quite general allows for an arbitrary number of segments per envelope).
 
  - add more envelope segment shapes
 
  - add some of the features from the ADDAC505 Mille Plateaux module, in particular: sustain time (i.e. internally generated gate duration - what a great idea!), and non-zero start and end amplitudes for each segment (also a great idea).
+
+ - add some trigger processors, such as a Euclidean pattern generator, so that a regular clock/trigger input signal can be "filtered" into a rhythmic pattern of generated envelopes.
 
 ***
 
