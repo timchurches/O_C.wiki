@@ -421,6 +421,10 @@ Setting | Meaning |
 | `B XOR A` | if enabled causes the 16 bits of the channel B LFO current value to be bit-wise XORed with the bits of the channel A LFO current value before being output on channel B. Available settings are `Off`, or 1 to 8, where the number refers to the number of bit of right-shift that are carried out before bit-XORing. bit-XORing can create digital noise at audio rates, but at slower modulation rates, all sorts of interesting "toothed" or other geometric patterns may emerge - but with very sharp transitions in amplitude. Try feeding it into the cut-off of a LPF (a technique shown in a Bastl video). |
 | `C XOR A` |  if enabled causes the 16 bits of the channel C LFO current value to be bit-wise XORed with the bits of the channel A LFO current value.|
 | `D XOR A` |  if enabled causes the 16 bits of the channel D LFO current value to be bit-wise XORed with the 16 bits of the channel A LFO current value. |
+| `Ampl scaling A` |  sets output amplitude scaling for channel A. A setting of 255 gives full range (from about -3V to +6V (note, not symmetrical due to the hardware design), the default is 255. Smaller values reduce the amplitude, down to 0. This can be useful when using XORing (see above), or when mixing channels externally in a mixer with fixed gain (e.g. [Mutable Instruments Links](http://mutable-instruments.net/modules/links)), or when sending the output to a module that does not have an attenuator on its input. |
+| `Ampl scaling B` |  as for `Ampl scaling A`, except for channel B. |
+| `Ampl scaling C` |  as for `Ampl scaling A`, except for channel C. |
+| `Ampl scaling D` |  as for `Ampl scaling A`, except for channel D. |
 
 ## Screensaver display
 
