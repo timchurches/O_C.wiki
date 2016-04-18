@@ -99,11 +99,10 @@ see [here](#active-note-and-scale-editing) (user-scales are shared across apps).
 
 ### Screensaver display
 
-Four little boxes jump up and down, representing the pitch CV output on each of the four channels.
+Four little "Arabesque" patterns, representing the pitch CV output on each of the four channels.
 
 ### Possible future enhancements: 
 
- - find substitute for "notes-per-scale" parameter / CV3.
  - the current ability to loop through the ring buffer of pitches encountered is half way to providing a more general "CV recorder" function - thus, either extend this app, or provide a seperate app, which can act as a general-purpose CV recorder, similar to the Shakmat Modular [Bishop's Miscellany](http://www.shakmatmodular.com/products.html) module, either with CV and gate recording on two channels, or just clocked CV recording on 4 channels.
 
 ***
