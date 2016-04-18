@@ -77,10 +77,10 @@ In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a 
 |TR3|Transpose: Octave up, when high|
 |TR4|Transpose: Octave down, when high (overridden by TR3)|
 |CV1|Sample in|
-|CV2|Ring buffer index ("delay")|
-|CV3| ?
-|CV4|CV Transpose: Octave up/down (-4/+4)
-|A, B, C, D| ASR outputs
+|CV2|Index: ring buffer index ("delay")|
+|CV3|Mask: rotate scale mask|
+|CV4|Transpose: octave up/down (-4/+4)|
+|A, B, C, D| ASR outputs 1-4|
 
 ### Controls
 |Control|Function|
