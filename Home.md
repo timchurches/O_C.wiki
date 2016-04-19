@@ -681,7 +681,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |`Loop end`| Fine loop end point, range 0 - 255 |
 |`Trigger input`| Specified which of the 4 trigger inputs (TR1 to TR4) is used for the trigger input for `Step mode`|
 |`Step mode`| When set to on, the phase accumulator is incremented when a trigger or clock pulse is received on the digital (trigger) input specified by the `Trigger input` setting.|
-|`CV1 ->`| specifies which parameter CV1 is mapped to for this channel. Choices are `off`, `emu`, `spd`, `p0`, `p1`, `p2`, `beg++`, `beg`, `end++`, `end`. |
+|`CV1 ->`| specifies which parameter CV1 is mapped to for this channel. Choices are `off`, `eqn`, `spd`, `p0`, `p1`, `p2`, `beg++`, `beg`, `end++`, `end`. |
 |`CV2 ->`| ditto for CV2|
 |`CV3 ->`| ditto for CV3|
 |`CV4 ->`| ditto for CV4|
