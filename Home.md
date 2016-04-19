@@ -360,7 +360,7 @@ Using the note editor:
 
 ### Screensaver display
 
-Four little boxes jump up and down, representing the pitch CV output on each of the four channels.
+The screensaver for _Quantermain_ is inspired, possibly on an unconscious level, by the [Sick Bay vital signs display](http://3.bp.blogspot.com/_XNPD380IpBQ/SWjkL9jN_II/AAAAAAAAEas/oUdU6uutchE/s400/P103_6_thelightsofzetar.jpg) in the original _Star Trek_ series. There are four "lanes", one for each channel. In each lane, short lines representing the quantised pitch (on a semitone scale) scroll leftwards. The small triangles to their right move up and down to indicate the octave for that channel. Triggers (a vertical bar) and input voltages (a horizontal bar, left-going for negative voltages, right-going for positive) are indicated above each channel lane (replaced by a bit-pattern display when the sources are set to LFSR (Turing Machine) or logistic map, rather than external CV).
 
 ### Tips
 
@@ -595,7 +595,7 @@ Trigger input and CV1 to CV4 are mappable per-channel via the menu, as described
 
 ### Screensaver display
 
-The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D. Superimposed on this rolling value line is a representation of the envelope for that channel, as it progresses through its segments.
 
 ### Tips and tricks
  - the ADR mode can also be used as an AHR (attack-hold-release, sometimes also called AHD (attack-hold-decay)) envelope generator. AHR envelope are useful when you want to generate an envelope with a flat sustain period, which usually requires a gate input with some duration. If you only have trigger signals, that is, short pulses, then you can create an AHR envelope by choosing ADR mode, and setting the sustain inflection point to 255 (maximum). By doing that, the decay segment falls from maximum value to... maximum value - in other words, it's flat! The decay segment time/duration then sets the hold duration after a trigger is received. Also try setting the sustain level in ADR mode to something a little bit less than 255 (say 230), and set the decay shape to Wiggle. Now you have an AHR envelope with a wiggly and slightly downsloping plateau segment. Several variations on this theme are possible.
@@ -604,15 +604,15 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
  - ~~add a configurable delay (between receipt of trigger and start of attack segment of envelope) for each channel~~, possibly externally CVable (done, but not currently under external CV control)
 
- - add the ability to have the trigger delay take random values (with a settable range), so that there is varying "swing"
+ - add the ability to have the trigger delay take random values (with a settable range), so that there is varying "swing" - both uniform probability distribution within a range, and a Gaussian distribution of delay times around a mean.
 
- - add more envelope types with more segments (the Peaks envelope model is quite general allows for an arbitrary number of segments per envelope).
+ - add more envelope types with more segments (the Peaks envelope model is quite general and allows for an arbitrary number of segments per envelope).
 
  - add more envelope segment shapes
 
  - add some of the features from the ADDAC505 Mille Plateaux module, in particular: sustain time (i.e. internally generated gate duration - what a great idea!), and non-zero start and end amplitudes for each segment (also a great idea).
 
- - add some trigger processors, such as a Euclidean pattern generator, so that a regular clock/trigger input signal can be "filtered" into a rhythmic pattern of generated envelopes.
+ - ~~add some trigger processors, such as a Euclidean pattern generator, so that a regular clock/trigger input signal can be "filtered" into a rhythmic pattern of generated envelopes.~~ - done!
 
 ***
 
@@ -699,7 +699,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 
 ## Screensaver display
 
-The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
+The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D, or a rolling display of the (8-)bit patterns for the output of each channel (see the `Scrnsvr` setting in the table above).
 
 ### Tips
 
