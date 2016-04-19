@@ -699,7 +699,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 
 ## Screensaver display
 
-The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D, or a rolling display of the (8-)bit patterns for the output of each channel (see the `Scrnsvr` setting in the table above).
+My God, it's full of stars!
 
 ### Tips
 
