@@ -1,30 +1,30 @@
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
-Ornaments & Crimes (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module designed by mxmxmx. There is still a quantizing ASR function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added (selectable on-the-fly, without having to reboot the module or toggle the power). Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping ideas and testing them in the eurorack modular synth context. That said, none of the apps are intended to be just toys, and some provide excellent performance and/or sophisticated capabilities not currently found in any other module. 
+Ornaments & Crimes is a collaborative project by Patrick Dowling (aka old), Max Stadler (aka mxmxmx) and Tim Churches (aka bennelong.bicyclist). It (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module, designed by mxmxmx. There is still a quantising ASR (analogue shift register) function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added. These apps are selectable on-the-fly, without having to reboot the module or toggle the power. Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping of ideas and testing them in the eurorack modular synth context. That said, none of the apps are intended to be just toys, and some provide cutting-edge performance and/or capabilities not currently found in any other eurorack module. 
 
 The apps currently available in Ornaments & Crimes are:
 
-- [_CopierMaschine_](#copiermaschine) is an enhanced version of the original digital emulation of a four stage analogue shift register (ASR).
-- [_Harrington 1200_](#harrington-1200) provides basic neo-Riemannian Tonnetz transformations, triggered by the digital (gate/trigger) inputs
-- [_Automatonnetz_](#automatonnetz) combines Tonnetz transforms with a "vector" sequencer
-- [_Quantermain_](#quantermain) is a quad pitch quantiser for external voltages, with editable scales; it also features four quad Turing Machines and/or May-Verhulst logistic maps as optional, semi-random CV sources.
-- [_Quadraturia_](#quadraturia) is a wavetable quadrature LFO
-- [_Low-rents_](#low-rents) is a dual Lorenz and Rössler (strange attractor) modulation generator
-- [_Piqued_](#piqued) is a quad voltage-controlled envelope generator
-- [_Dialectic Ping Pong_](#dialectic-ping-pong) is a quad bouncing ball envelope generator
-- [_Viznutcracker, sweet!_](#viznutcracker-sweet) is a quad "byte beat" equation generator
+- [_CopierMaschine_](#copiermaschine) is an enhanced version of the original quantising digital emulation of a four stage analogue shift register (ASR).
+- [_Harrington 1200_](#harrington-1200) provides basic neo-Riemannian Tonnetz transformations of triadic chords, triggered by the digital (gate/trigger) inputs.
+- [_Automatonnetz_](#automatonnetz) combines Tonnetz transforms with a "vector" sequencer - it can be both a chord sequencer and a melody sequencer, but not of the usual kind.
+- [_Quantermain_](#quantermain) is a quad pitch quantiser for external voltages, with editable scales; it can do clocked (trigger-driven) quantising, or continuous quantising, with a latency of under 100 microseconds; it also features four quad Turing Machines and/or May-Verhulst logistic maps as optional, semi-random internally generated CV sources.
+- [_Quadraturia_](#quadraturia) is a wavetable quadrature LFO, based on the "Easter egg" in the [Mutable Instruments Frames](http://mutable-instruments.net/modules/frames) module.
+- [_Low-rents_](#low-rents) is a dual Lorenz and Rössler (strange attractor) modulation generator, partially based on the "Easter egg" in the [Mutable Instruments Streams](http://mutable-instruments.net/modules/streams) module.
+- [_Piqued_](#piqued) is a quad voltage-controlled envelope generator, based on envelope generator code from the [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module, but extending it with voltage control, additional envelope types, including re-triggering (looping) envelopes, additional segment shapes, adjustable trigger delays, and a unique Euclidean "trigger filter" which turns the app into a Euclidean rhythm generator which can output envelopes, not just gate or trigger pulses.
+- [_Dialectic Ping Pong_](#dialectic-ping-pong) is a quad bouncing ball envelope generator, based on a hidden mode of the [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module.
+- [_Viznutcracker, sweet!_](#viznutcracker-sweet) is a quad "byte beat" equation generator, which can be used as an audio source to generate curious but often interesting 8-bit noises and tunes, or which can be clocked by an external source to produce "byte beat" control voltage sequences.
 
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
-- teensy 3.1 / 3.2 dev board (Freescale MK20DX256 / 32-bit ARM Cortex M4).
-- 4x precision CV outputs, 16-bit (DAC8565), output range: -3v / +6v, "in-the-loop" compensated, for best DC accuracy, with 9 calibration points at -3v to +6V per channel settable in firmware to ensure excellent linearity. 
+- [Teensy 3.1 / 3.2 dev board](https://www.pjrc.com/teensy/) (Freescale MK20DX256 / 32-bit ARM Cortex M4).
+- 4x precision CV outputs, 16-bit (TI DAC8565), output range: -3v / +6v, "in-the-loop" compensated, for best DC accuracy, with 9 calibration points at -3v to +6V per channel settable in firmware to ensure excellent linearity (+/- 1mV accuracy across a 9 octave pitch CV range is achievable). 
 - 4x CV inputs, -3.5v / +6.5v, 12bit, 100k input impedance.
 - 4x trigger/gate inputs, threshold ~ 2.5v, 100k input impedance.
 - two rotary encoders, with built-in push switches.
 - two push buttons.
-- 128x64 1.3" OLED display (with an SPI interface and SH1106 driver chip - see the [build instructions]((https://github.com/mxmxmx/O_C/wiki/hardware-basics))).
-- trigger-to-quantized-output latency < 100 microseconds
-- apps use 16.6kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.6kHz on each of the 4 channels. ADCs are also read at 16.6kHz but in many of the "apps" running on O+C, 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz. Digital inputs are read at 16.6 KHz - this ensures very low latency.
+- 128 x 64 pixel 1.3" OLED display (with an SPI interface and SH1106 driver chip - see the [build instructions]((https://github.com/mxmxmx/O_C/wiki/hardware-basics))).
+- trigger-to-quantised-output latency < 100 microseconds
+- apps use a 16.7kHz internal timer (CPU overclocked to 120MHz), therefore the DAC update (sample) rate is 16.7kHz on each of the 4 channels. ADCs are also read at 16.7kHz but in many of the "apps" running on O+C, 16 values are averaged to remove noise, meaning that the effective sample rate for CV inputs is about 1 kHz. Digital (gate/trigger) inputs are read at 16.7 KHz - this ensures very low latency.
 - +/-12V power only, ca. 85mA power draw on +12V bus, much less on -12V bus)
 
 ### Appendices
