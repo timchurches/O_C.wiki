@@ -373,7 +373,7 @@ Disabling quantisation when using a Turing Machine or Logistic map as a source a
  - ~adjustable sampling delay, as in Braids~ (done!)
  - user-adjustable hysteresis parameters to fine-tune latency vs jitter for various scenarios and use-cases
  - are there any useful ideas or concepts in the [Barton User Writable Quantizer](http://www.bartonmusicalcircuits.com/uwq/documentation.pdf) that could be added to _Quantermain_?
- - a two-channel mode, in which two of the output channels, say A and C, emit quantised pitch CVs, and the other two channels, B and D, emit a corresponding gate or trigger or envelope. This might be useful with trigger-less or non-clocked quantisation (that is, when `Trigger source` is set to `cont` (continuous)), and you want a trigger/gate/envelope to be output with the quantised pitch CV, each time the pitch changes to a different note. Settable delay and/or hysteresis is almost certainly required for such a feature to work reliably, or usefully, but it should be feasible.
+ - a two-channel mode, in which two of the output channels, say A and C, emit quantised pitch CVs, and the other two channels, B and D, emit a corresponding gate or trigger, or even better, an envelope. This might be useful with trigger-less or non-clocked quantisation (that is, when `Trigger source` is set to `cont` (continuous)), and you want a trigger/gate/envelope to be output with the quantised pitch CV, each time the pitch changes to a different note. Settable delay and/or hysteresis is almost certainly required for such a feature to work reliably, or usefully.
 
 ***
 
