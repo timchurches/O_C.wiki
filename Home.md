@@ -17,6 +17,8 @@ The apps currently available in Ornaments & Crimes are:
 - [_Viznutcracker, sweet!_](#viznutcracker-sweet) is a quad "byte beat" equation generator, which can be used as an audio source to generate curious but often interesting 8-bit noises and tunes, or which can be clocked by an external source to produce "byte beat" control voltage sequences.
 - [_References_](#references) is a simple utility app that outputs specific reference voltages on each channel to help tune or calibrate VCOs and other modules.
 
+A brief overview video of the Ornaments & Crimes firmware is [available on YouTube](https://www.youtube.com/watch?v=jhSJKcBU56w&vq=hd1080).
+
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
 - [Teensy 3.1 / 3.2 dev board](https://www.pjrc.com/teensy/) (Freescale MK20DX256 / 32-bit ARM Cortex M4).
@@ -71,6 +73,8 @@ The two buttons to the right of the display (the Up and Down buttons) either tra
 Works much the same as the original quantising ASR firmware. Except, it now incorporates some of the new/improved quantiser features, including a larger selection of (editable) preset scales as well as advanced user-scale-edit options (for details, see the [Quantermain](#quantermain) "app" below). 
 
 In essence, then, ASR mode works as a four-stage sample-and-hold module. Feed a pulse into the left-most digital input (**TR1**), and some CV signal (LFO, ADSR, etc) into the leftmost CV input (**CV1**): on receiving a/the clock, the DAC outputs will be updated, ASR-style: the current sample (`S(0)`) will be present at output A, the previous samples shifted down the remaining outputs (`S(-1) > B, S(-2) > C, S(-3) > D`). The ASR mode features additional parameters, including a rudimentary "delay"; "hold" ("freeze" the pattern: internally, it's a ring buffer); and transposition by semitones. 
+
+A brief video demonstration of the _CopierMaschine_ in action, with live audio, is [available on YouTube](https://www.youtube.com/watch?v=9YAf5QNBeoI).
 
 ### Inputs and outputs
 |I/O|Function|
@@ -527,7 +531,7 @@ If you have an oscilloscope capable of displaying X/Y (vectorscope) signals, try
 
 ## Piqued
 
-_Piqued_ is a a port of the envelope generator function from the open-source [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module. _Piqued_ provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope duration parameters for each segment of each envelope. Triggers for each of the four envelopes can also be mapped from any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters.
+_Piqued_ is a a port of the envelope generator function from the open-source [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module. _Piqued_ provides four independently-triggerable envelopes on output channels A to D, with independently mappable voltage-control via the CV1 to CV4 inputs over envelope duration parameters for each segment of each envelope. Triggers for each of the four envelopes can also be mapped from any of the four trigger inputs (TR1 to TR4). Segment shape (curves) can be set for each segment of each of the four envelopes. A variety of envelope types are available, also independently settable for each envelope, including repeating (looping) envelope types. The shape of each envelope can be visualised while setting parameters. There is also a "Euclidean trigger filter" included, which turns the _piqued_ app into a quad-channel Euclidean polyrhythm generator, that can output envelopes, not just gate/trigger signals. A brief video demonstration of this capability is [available on YouTube](https://www.youtube.com/watch?v=lhrQYDdsifM).
 
 ### Controls
 
@@ -702,7 +706,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 
 ### Screensaver display
 
-My God, it's full of stars!
+[My God, it's full of stars!](https://www.youtube.com/watch?v=yEFw419Nbg8)
 
 ### Tips
 
