@@ -8,6 +8,3 @@
 
 [use/customization](https://github.com/mxmxmx/O_C/wiki/customization)
 
-*Extended Firmware*
-
-[implementation notes](https://github.com/patrickdowling/O_C/wiki/Implementation-Notes)
