@@ -15,6 +15,7 @@ The apps currently available in Ornaments & Crimes are:
 - [_Piqued_](#piqued) is a quad voltage-controlled envelope generator, based on envelope generator code from the [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module, but extending it with voltage control, additional envelope types, including re-triggering (looping) envelopes, additional segment shapes, adjustable trigger delays, and a unique Euclidean "trigger filter" which turns the app into a Euclidean rhythm generator which can output envelopes, not just gate or trigger pulses.
 - [_Dialectic Ping Pong_](#dialectic-ping-pong) is a quad bouncing ball envelope generator, based on a hidden mode of the [Mutable Instruments Peaks](http://mutable-instruments.net/modules/peaks) module.
 - [_Viznutcracker, sweet!_](#viznutcracker-sweet) is a quad "byte beat" equation generator, which can be used as an audio source to generate curious but often interesting 8-bit noises and tunes, or which can be clocked by an external source to produce "byte beat" control voltage sequences.
+- [_References_](#references) is a simple utility app that outputs specific reference voltages on each channel to help tune or calibrate VCOs and other modules.
 
 For information about the O+C module **hardware**, including DIY build details, please start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics). In brief, the hardware specs are as follows:
 
@@ -620,7 +621,7 @@ The screen is divided into quadrants, each showing a rolling display of the outp
 
 ## Dialectic Ping Pong
 
-_Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the [Dead Man's Catch](https://github.com/timchurches/Mutated-Mutables/releases) alternative firmware installed). These generators implement a simple but effective simulation of the physics of a ball that is thrown into the air with a certain velocity, from a certain height, and which then returns to Earth under the influence of (configurable) gravity, and then bounces (with a settable "bounce loss" simulating how hard the ball is pumped up, if it is a basketball), before being pulled back to Earth and bouncing again, and so on.
+_Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from the Mutable Instruments Peaks module source code (these are not exposed in the official Peaks firmware, but are available on Peaks with the [Dead Man's Catch](https://github.com/timchurches/Mutated-Mutables/releases) alternative firmware installed). These generators implement a simple but effective simulation of the physics of a ball that is thrown into the air with a certain velocity, from a certain height, and which then returns to Earth (or a planet of your choice) under the influence of (configurable) gravity, and then bounces (with a settable "bounce loss" simulating how hard the ball is pumped up, if it is a basketball), before being pulled back to Earth and bouncing again, and so on.
 
 ### Controls
 |Control|Function|
@@ -639,7 +640,7 @@ _Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from th
 |`Gravity`| _g_, the acceleration due to gravity, from 0 (no gravity) to 255 (gravity on a massive alien planet)|
 |`Bounce loss`| The amount of energy lost by the ball at each bounce (0 to 255). Higher values act like a deflated basketball.|
 |`Amplitude` | Initial amplitude (height) of the ball when the envelope is triggered, 0 to 255.|
-|`Velocity`| Initial velocity of the ball when the envelope is triggered - the size of the kick or impulse imparted tot he ball, if you like. Note that high values will cause the ball to bounce off the roof of the gymnasium that houses these envelopes.|
+|`Velocity`| Initial velocity of the ball when the envelope is triggered - the size of the kick or impulse imparted to the ball, if you like. Note that high values will cause the ball to bounce off the roof of the gymnasium that houses these envelopes.|
 |`Trigger input`| Trigger input source (TR1 to TR4) for the current channel |
 |`CV1 ->`| Mapping of the CV1 input to a parameter for the selected channel. Values are "off", "grav" (gravity), "bnce" (bounce loss), "ampl" (initial amplitude),  and "vel" (initial velocity).|
 |`CV2 ->`| As for `CV1->`, but for CV2.|
@@ -719,6 +720,40 @@ My God, it's full of stars!
  - investigate whether digital filtering of the byte beat audio stream is feasible, or useful
 
 ***
+
+## References
+
+_References_ is a simple utility app which outputs fixed reference voltages. These are handy when calibrating other modules, such as VCOs.
+
+### Controls
+|Control|Function|
+|---|---|
+|Left encoder (turn)| Select channel A to D to edit (all channels always active)|
+|Right encoder (turn)| Navigation mode: move up and down through the menu items. Edit mode: increase or decrease the value being edited.|
+|Right encoder (press)| Toggle between menu navigation (selection) mode and value editing mode|
+|Right encoder (long press)|App selection menu|
+|Up button| |
+|Down button| |
+
+### Available settings (per-channel)
+
+|Setting | Meaning |
+|---|---|
+|`Octave`| sets the octave range. Note that the octave numbering is such that C for octave 0 is 0V, C for octave 1 is 1V and so on.|
+|`Semitone`| sets the semitone offset wishing each octave range. One semitone increment is 0.08333333333V (83.333333mV).|
+|`Mod range oct` | sets the number of octaves to automatically jump up or down. This can be useful when adjusting trimpots on VCOs.|
+|`Mod rate (s)`| sets the rate (as a period in seconds) at which the reference voltage jumps up or down by the number of octaves set by `Mod range oct`.|
+
+### Inputs and outputs
+
+No inputs are used. Reference voltages for channels A to D appear on outputs A to D respectively.
+
+## Screensaver display
+
+The screen is divided into four channel lanes (columns), with the same layout as the _Quantermain_ screensaver, except that the output voltage (rounded to the nearest millivolt) is shown as the top of each lane (column). Note that the minus signs for negative voltages are quite small due to the limited display space, and can be quite hard to see.
+
+***
+
 # Credits, thanks, acknowledgements, and sources of inspiration
 
 ## Credits (who did what)
