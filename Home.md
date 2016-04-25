@@ -141,6 +141,8 @@ The neo-Riemannian transformations themselves are quite simple, and "reversible"
 
 Internally, the triad is stored in a neutral form (basically just offsets), thus the chord voicing is preserved and can be shifted easily to the quantised root note, and inversions created on-the-fly. For an alternate way of implementing these transformations, see the documentation of the [Tonnetz Sequent](http://www.noiseengineering.us/tonnetz-sequent/).
 
+A brief video illustrating the operational principles of the _Harringtom 1200_ app is [available on YouTube](https://www.youtube.com/watch?v=sbaN6Xytl7o).
+
 ### Screensaver display
 
 The current triad (output as pitch CVs on the B, C and D sockets) is shown graphically on the left. The circumference of the circle has 12 points on it, one point for each semitone in an octave, with C at the 12 o'clock position. The current triad is indicated by the three dots, joined to form a triangle. The middle section of the screensaver display shows the last four transformations applied, with the most recent one at the top. The rightmost section indicated the current triad being output, with numbers showing the octave for each note.
