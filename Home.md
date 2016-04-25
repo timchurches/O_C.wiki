@@ -192,6 +192,11 @@ Try using a rhythm generator, such as the Mutable Instruments [Grids](http://mut
 
  - portamento for chord transitions, which may or may not be useful for chords (it is not traditional)
 
+### Example tracks
+
+  - [La Petite Souris](https://soundcloud.com/bennelong-bicyclist/harrington-1200-petite-souris) - composed live, in one take, entirely by the _Harrington 1200_ app, driven by a Mutable Instruments Grids module.
+  - [Deus ex macchiato](https://soundcloud.com/bennelong-bicyclist/deus-ex-macchiato) - another track composed on-the-fly entirely by the _Harrington 1200_ app.
+
 ***
 
 ## Automatonnetz
@@ -271,6 +276,10 @@ Similar to Harrington 1200 app, the current triad (output as pitch CVs on the B,
 ### Tips
 
 If you wish to use the vector sequencer to play melodies, then set the TRFM (transform) value for every cell in the grid to * (null transform), and set the `Offs` value for each cell to a specific note offset from the root note that you want to appear in your sequence. Then, as the current cell is moved around the grid by clock/trigger inputs on TR1, the note defined for that cell will be output on output B (with transpositions of the same note sequence on outputs C and D).
+
+### Example tracks
+
+  - [Oh Tomato Nets!](https://soundcloud.com/bennelong-bicyclist/oh-tomato-nets) - a track composed in real-time, live, on-the-fly, entirely by the _Automatonnetz_ app.
 
 ### Possible future enhancements 
 
@@ -382,6 +391,10 @@ Disabling quantisation when using a Turing Machine or Logistic map as a source a
  - are there any useful ideas or concepts in the [Barton User Writable Quantizer](http://www.bartonmusicalcircuits.com/uwq/documentation.pdf) that could be added to _Quantermain_?
  - a two-channel mode, in which two of the output channels, say A and C, emit quantised pitch CVs, and the other two channels, B and D, emit a corresponding gate or trigger, or even better, an envelope. This might be useful with trigger-less or non-clocked quantisation (that is, when `Trigger source` is set to `cont` (continuous)), and you want a trigger/gate/envelope to be output with the quantised pitch CV, each time the pitch changes to a different note. Settable delay and/or hysteresis is almost certainly required for such a feature to work reliably, or usefully.
 
+### Example tracks
+
+  - [Verhulst's Map](https://soundcloud.com/bennelong-bicyclist/verhulsts-map-1) - a track composed and created in real-time entirely by the _Quantermain_ app, using the quantised output of the *Logistic map* source.
+
 ***
 
 ## Quadraturia
@@ -445,6 +458,10 @@ Try mixing the some of the outputs with a DC-coupled mixer (such as the Mutable 
  - provide a cumulative internal channel mixing function, similar to the QUAD mode for the alternative firmware for the [XAOC Batumi](http://xaocdevices.com/main/batumi/) module. Possibly provide mappable voltage control over the mixing levels for each channel.
  
  - add a tap tempo facility, using the tap tempo synchronisation algorithm from the Mutable Instruments Peaks module.
+
+### Example tracks
+
+  - [XORtations](https://soundcloud.com/bennelong-bicyclist/xortations) - a track created live, on-the-fly, using the XOR transformation of two _Quadraturia_ outputs, fed to two Mutable Instruments Braids modules, each with pitch quantising enabled.
 
 ***
 
@@ -722,6 +739,9 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
  - add more byte beat equations
  - investigate whether smoothing of the byte beat value stream is useful when they are used a modulation sources
  - investigate whether digital filtering of the byte beat audio stream is feasible, or useful
+
+### Examples
+  - [Viznutcracker, sweet!](https://soundcloud.com/bennelong-bicyclist/viznutcracker-sweet) - a track created using the _Viznutcracker, sweet!_ app as the only sound source, except for a base drum from a Mutable Instruments Peaks module.
 
 ***
 
