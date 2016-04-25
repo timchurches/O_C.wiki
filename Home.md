@@ -36,13 +36,13 @@ For information about the O+C module **hardware**, including DIY build details, 
  - [implementation notes](Implementation-Notes) regarding the Ornament + Crime module hardware and the Ornaments & Crimes firmware
  - the [poem-mascot](https://web.cs.dal.ca/~johnston/poetry/pitmonster.html) for this module and its firmware
 
-### Startup
+## Startup
 
 Immediately after power-on, the start-up phase is indicated by a line at the bottom of the display which progressively shrinks right-to-left. By default, following start-up phase, the module boots into the last saved app, unless one of the encoders is held down:
 - hold down the Left encoder: Boot into calibration mode (unchanged from the original O+C firmware - please see the calibration procedure [here](add-link))
 - hold down the Right encoder: Enter the app selection menu
 
-### App Selection
+## App Selection
 The app selection menu can be reached either when the module is first powered on, as described above, or by depressing the right encoder for two seconds or longer (a long press) during normal use.
 
 - Turn the right encoder to select an app
@@ -52,7 +52,7 @@ The app selection menu can be reached either when the module is first powered on
 
 The settings are saved permanently in the Teensy EEPROM storage. (The settings storage uses a basic form of wear-levelling. EEPROM memory can only be written to a certain number of times before it becomes unreliable. The EEPROM storage on the Teensy 3.x used in O+C is good for at least 100,000 write cycles, and probably a lot more. Meaning, you are very unlikely to wear out the EEPROM memory in the Teensy processor in your O+C module with normal use.)
 
-### General operation of the apps
+## General operation of the apps
 
 Each app has a settings display mode and a "screensaver" mode. The apps drop into screensaver mode after a short period of inactivity (that is, if no settings have been changed over the last short while). In the background, the module functions the same regardless of whether settings are displayed or the screensaver is displayed. When the screensaver is displayed, clicking or rotating either of the two encoders, or pressing the Up or Down buttons will immediately swap to the settings display.
 
@@ -428,7 +428,7 @@ Setting | Meaning |
 | `Ampl scaling C` |  as for `Ampl scaling A`, except for channel C. |
 | `Ampl scaling D` |  as for `Ampl scaling A`, except for channel D. |
 
-## Screensaver display
+### Screensaver display
 
 The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
  
@@ -515,7 +515,7 @@ Note that the output voltage range of the O+C module is asymmetrical (about -3V 
 
 The Rho and c parameters for the Lorenz and Rössler attractors respectively determine the degree of variability in the chaotic generator system. Note that the values have been constrained so that the functions do not collapse, but some combinations of extreme settings may cause the generator functions to collapse completely. If this happens, change the Rho/c setting and send a rest pulse to the relevant trigger input to reset the function generator.
 
-## Screensaver display
+### Screensaver display
 
 The screensaver show the A and B outputs in a vectorscope (X/Y) display on the left half of the screen, and the C and D outputs as a vectorscope display on the right half of the screen.
  
@@ -652,7 +652,7 @@ _Dialectic Ping Pong_ is a port of the bouncing ball envelope generators from th
 
 Trigger input and CV1 to CV4 are mappable per-channel via the menu. Outputs for channels A to D appear on outputs A to D respectively.
 
-## Screensaver display
+### Screensaver display
 
 The screen is divided into quadrants, each showing a rolling display of the output values on each of channels A to D.
 
@@ -700,7 +700,7 @@ Perhaps uniquely amongst byte beat generator modules, the _Viznutcracker, sweet!
 |  `nerve`      | "Chewie" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Khepri bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankKhepri.cpp)  |
 |  `trurl`      | "Tinbot" via [Microbe Modular](http://microbemodular.com/products/equation-composer/overview) Equation Composer [Sobek bank](https://github.com/clone45/EquationComposer/blob/master/EquationBankSobek.cpp) |
 
-## Screensaver display
+### Screensaver display
 
 My God, it's full of stars!
 
@@ -725,6 +725,8 @@ My God, it's full of stars!
 
 _References_ is a simple utility app which outputs fixed reference voltages. These are handy when calibrating other modules, such as VCOs.
 
+Note that unlike all the other apps, the settings for _references_ are *not* saved and will revert tot he defaults eat time the module is powered on. This is to save EEPROM storage space - saved settings were not regarded as critical for this app.
+
 ### Controls
 |Control|Function|
 |---|---|
@@ -748,9 +750,15 @@ _References_ is a simple utility app which outputs fixed reference voltages. The
 
 No inputs are used. Reference voltages for channels A to D appear on outputs A to D respectively.
 
-## Screensaver display
+### Screensaver display
 
 The screen is divided into four channel lanes (columns), with the same layout as the _Quantermain_ screensaver, except that the output voltage (rounded to the nearest millivolt) is shown as the top of each lane (column). Note that the minus signs for negative voltages are quite small due to the limited display space, and can be quite hard to see.
+
+### Possible future enhancements 
+ - lots of things! The current _References_ app is really just a placeholder. Some possibilities:
+   - simple approximate quad channel voltmeter which measures and displays voltage on each of the CV inputs (to nearest 0.01V (nearest 10 mV).
+   - quad channel BPM (beats per minute) meter using the trigger inputs
+   - quad channel frequency meter, using the CV inputs.
 
 ***
 
