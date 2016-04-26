@@ -1,3 +1,8 @@
+**Note:** this page documents the development version of the Ornaments & Crimes firmware.
+
+Documentation for the current **production** (released) version of Ornaments & Crimes is at https://github.com/mxmxmx/O_C/wiki/Ornaments-and-Crimes-extended-firmware
+
+
 # Ornaments & Crimes: Extended Firmware for the Ornament & Crime DIY eurorack module
 
 Ornaments & Crimes is a collaborative project by Patrick Dowling (aka pld), Max Stadler (aka mxmxmx) and Tim Churches (aka bennelong.bicyclist). It (considerably) extends the original firmware for the Ornament & Crime (O+C) DIY eurorack module, designed by mxmxmx. There is still a quantising ASR (analogue shift register) function in Ornaments & Crimes, now named _CopierMaschine_, but several other "apps" have been added. These apps are selectable on-the-fly, without having to reboot the module or toggle the power. Several of these apps are experimental, or perhaps, quirky, in nature, which is not an accident: O+C makes an ideal platform for (relatively) quickly prototyping of ideas and testing them in the eurorack modular synth context. That said, none of the apps are intended to be just toys, and some provide cutting-edge performance and/or capabilities not currently found in any other eurorack module. 
